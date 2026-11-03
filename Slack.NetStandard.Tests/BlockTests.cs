@@ -211,6 +211,14 @@ namespace Slack.NetStandard.Tests
         }
 
         [Fact]
+        public void WorkflowButton()
+        {
+            var block = Utility.AssertType<Section>("Blocks_WorkflowButton.json");
+            var button = Assert.IsType<WorkflowButton>(block.Accessory);
+            Assert.Equal("input_parameter_a", button.Workflow.Trigger.CustomizableInputParameters[0].Name);
+        }
+
+        [Fact]
         public void FeedbackButtons()
         {
             Utility.AssertSubType<IContextActionsElement, FeedbackButtons>("Blocks_FeedbackButtons.json");
