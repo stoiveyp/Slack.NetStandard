@@ -80,6 +80,13 @@ namespace Slack.NetStandard.Tests
         }
 
         [Fact]
+        public void CardSlackIcon()
+        {
+            var card = Utility.AssertSubType<IMessageBlock, Card>("BlockKit/Card_SlackIcon.json");
+            Assert.Equal(SlackIconName.Bookmark, card.SlackIcon.IconName);
+        }
+
+        [Fact]
         public void AlertSuccess()
         {
             var alert = Utility.AssertSubType<IMessageBlock, Alert>("BlockKit/Alert_Success.json");

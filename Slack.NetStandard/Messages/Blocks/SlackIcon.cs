@@ -6,12 +6,12 @@ namespace Slack.NetStandard.Messages.Blocks
 {
     public class SlackIcon
     {
-        public const string SlackIconType = "slack_icon";
+        public const string SlackIconType = "icon";
 
         [JsonProperty("type")]
         public string Type => SlackIconType;
 
-        [JsonProperty("icon_name")]
+        [JsonProperty("name")]
         public SlackIconName IconName { get; set; }
     }
 
