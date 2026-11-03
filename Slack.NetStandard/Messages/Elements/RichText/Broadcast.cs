@@ -2,7 +2,7 @@
 
 namespace Slack.NetStandard.Messages.Elements.RichText
 {
-    public class Broadcast : RichTextElement
+    public class Broadcast : StyledRichTextElement
     {
         public const string ElementName = "broadcast";
 

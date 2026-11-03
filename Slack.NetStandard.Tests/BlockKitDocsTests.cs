@@ -1,5 +1,6 @@
 using Slack.NetStandard.Messages.Blocks;
 using Slack.NetStandard.Messages.Elements;
+using Slack.NetStandard.Messages.Elements.RichText;
 using Xunit;
 
 namespace Slack.NetStandard.Tests
@@ -46,6 +47,18 @@ namespace Slack.NetStandard.Tests
         {
             var json = Newtonsoft.Json.JsonConvert.SerializeObject(new DataPoint { Value = -1.5 });
             Assert.Contains("-1.5", json);
+        }
+
+        [Fact]
+        public void RichTextNewElements()
+        {
+            var richText = Utility.AssertSubType<IMessageBlock, Slack.NetStandard.Messages.Blocks.RichText>("BlockKit/RichText_NewElements.json");
+            var section = Assert.IsType<SectionElement>(richText.Elements[0]);
+            Assert.IsType<TagElement>(section.Elements[0]);
+            Assert.Equal(CitationDetails.File, Assert.IsType<CitationElement>(section.Elements[1]).Details.CitationType);
+            Assert.IsType<FileElement>(section.Elements[11]);
+            var unknown = Assert.IsType<UnknownRichTextElement>(section.Elements[^1]);
+            Assert.Equal("some_future_element", unknown.Type);
         }
 
         [Fact]

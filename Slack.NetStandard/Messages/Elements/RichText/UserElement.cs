@@ -10,6 +10,9 @@ namespace Slack.NetStandard.Messages.Elements.RichText
         [JsonProperty("user_id",NullValueHandling = NullValueHandling.Ignore)]
         public string User { get; set; }
 
+        [JsonProperty("from_llm", NullValueHandling = NullValueHandling.Ignore)]
+        public bool? FromLlm { get; set; }
+
         public override string Type => ElementName;
     }
 }

@@ -22,6 +22,15 @@ namespace Slack.NetStandard.Messages.Elements.RichText
 
     public class UnknownRichTextElement : RichTextElement
     {
-        public override string Type {get; }
+        private readonly string _type;
+
+        public UnknownRichTextElement() { }
+
+        public UnknownRichTextElement(string type)
+        {
+            _type = type;
+        }
+
+        public override string Type => _type;
     }
 }
