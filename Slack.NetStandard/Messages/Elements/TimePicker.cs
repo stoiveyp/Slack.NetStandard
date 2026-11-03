@@ -16,7 +16,7 @@ namespace Slack.NetStandard.Messages.Elements
 
         public string Type => nameof(TimePicker).ToLower();
 
-        [JsonProperty("placeholder")]
+        [JsonProperty("placeholder", NullValueHandling = NullValueHandling.Ignore)]
         public PlainText Placeholder { get; set; }
 
         [JsonProperty("action_id")]
@@ -24,6 +24,9 @@ namespace Slack.NetStandard.Messages.Elements
 
         [JsonProperty("initial_time", NullValueHandling = NullValueHandling.Ignore)]
         public string InitialTime { get; set; }
+
+        [JsonProperty("timezone", NullValueHandling = NullValueHandling.Ignore)]
+        public string Timezone { get; set; }
 
         [JsonProperty("confirm", NullValueHandling = NullValueHandling.Ignore)]
         public Confirmation Confirm { get; set; }

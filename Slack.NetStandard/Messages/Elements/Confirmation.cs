@@ -1,4 +1,5 @@
-﻿using Newtonsoft.Json;
+﻿using System.Runtime.Serialization;
+using Newtonsoft.Json;
 
 namespace Slack.NetStandard.Messages.Elements
 {
@@ -15,5 +16,9 @@ namespace Slack.NetStandard.Messages.Elements
 
         [JsonProperty("deny")]
         public PlainText Deny { get; set; }
+
+        [JsonProperty("style", NullValueHandling = NullValueHandling.Ignore),
+         JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        public ConfirmationStyle? Style { get; set; }
     }
 }

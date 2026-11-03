@@ -1,0 +1,34 @@
+{
+  "type": "actions",
+  "elements": [
+    {
+      "type": "button",
+      "text": { "type": "plain_text", "text": "Ask" },
+      "action_id": "ask",
+      "agent_prompt": "Summarize this thread",
+      "agent_prompt_display": "Summarize",
+      "visible_to_user_ids": ["U123"],
+      "confirm": {
+        "title": { "type": "plain_text", "text": "Sure?" },
+        "text": { "type": "plain_text", "text": "Really?" },
+        "confirm": { "type": "plain_text", "text": "Yes" },
+        "deny": { "type": "plain_text", "text": "No" },
+        "style": "danger"
+      }
+    },
+    {
+      "type": "checkboxes",
+      "action_id": "cb",
+      "options": [
+        { "text": { "type": "plain_text", "text": "One" }, "value": "1" }
+      ],
+      "visible_to_user_ids": ["U123", "U456"]
+    },
+    {
+      "type": "timepicker",
+      "action_id": "tp",
+      "initial_time": "09:30",
+      "timezone": "Europe/Paris"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "type": "input",
+  "label": { "type": "plain_text", "text": "Notes" },
+  "element": {
+    "type": "rich_text_input",
+    "action_id": "notes",
+    "min_lines": 3,
+    "max_lines": 20
+  }
+}

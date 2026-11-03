@@ -17,6 +17,9 @@ namespace Slack.NetStandard.Messages.Blocks
         Warning,
 
         [EnumMember(Value = "error")]
-        Error
+        Error,
+
+        [EnumMember(Value = "success")]
+        Success
     }
 }

@@ -16,6 +16,12 @@
 	</ItemGroup>
 
 	<ItemGroup>
+		<None Update="Examples\BlockKit\*.json">
+		  <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</None>
+	</ItemGroup>
+
+	<ItemGroup>
 		<ProjectReference Include="..\Slack.NetStandard\Slack.NetStandard.csproj" />
 	</ItemGroup>
 

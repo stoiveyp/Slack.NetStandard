@@ -32,6 +32,11 @@ namespace Slack.NetStandard.Messages.Elements
         [JsonProperty("focus_on_load", NullValueHandling = NullValueHandling.Ignore)]
         public bool? FocusOnLoad { get; set; }
 
+        [JsonProperty("visible_to_user_ids", NullValueHandling = NullValueHandling.Ignore)]
+        public IList<string> VisibleToUserIds { get; set; } = new List<string>();
+
+        public bool ShouldSerializeVisibleToUserIds() => VisibleToUserIds?.Any() ?? false;
+
         public bool ShouldSerializeOptions() => Options.Any();
         public bool ShouldSerializeInitialOptions() => InitialOptions.Any();
     }
