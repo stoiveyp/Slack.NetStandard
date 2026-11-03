@@ -2,12 +2,14 @@
 using Newtonsoft.Json.Linq;
 using Slack.NetStandard.WebApi.Assistant;
 using System.Linq;
+using System;
 using System.Threading.Tasks;
 
 namespace Slack.NetStandard.WebApi
 {
     public class AssistantThreadApi(IWebApiClient client, string channelId, Timestamp threadTimestamp) : IAssistantThreadApi
     {
+        [Obsolete("assistant.threads.setStatus is replaced by agents.sessions.setStatus. Use IAgentsApi.Sessions.SetStatus instead. See https://docs.slack.dev/ai/migrating-to-agent-messaging")]
         public Task<WebApiResponse> SetStatus(string status, params string[] loadingMessages)
         {
             var jo = ThreadObject();
@@ -32,6 +34,7 @@ namespace Slack.NetStandard.WebApi
             return client.MakeJsonCall("assistant.threads.setSuggestedPrompts", jo);
         }
 
+        [Obsolete("assistant.threads.setTitle is replaced by agents.sessions.rename. Use IAgentsApi.Sessions.Rename instead. See https://docs.slack.dev/ai/migrating-to-agent-messaging")]
         public Task<WebApiResponse> SetTitle(string title)
         {
             var jo = ThreadObject();

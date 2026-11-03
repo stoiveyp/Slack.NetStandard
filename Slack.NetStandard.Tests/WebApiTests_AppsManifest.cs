@@ -9,6 +9,15 @@ namespace Slack.NetStandard.Tests
     public class WebApiTests_AppsManifest
     {
         [Fact]
+        public void AppsManifest_AgentView()
+        {
+            var features = Utility.AssertType<Features>("Web_AppsManifestAgentView.json");
+            Assert.Equal("Helps you plan dives", features.AgentView.AgentDescription);
+            Assert.Single(features.AgentView.SuggestedPrompts);
+            Assert.Equal("plan", Assert.Single(features.AgentView.Actions).Name);
+        }
+
+        [Fact]
         public void AppsManifest_Errors()
         {
             Utility.AssertType<WebApiResponse>("Web_AppsManifestErrors.json");

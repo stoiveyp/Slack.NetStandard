@@ -1,5 +1,7 @@
 using System.Collections.Generic;
 using Newtonsoft.Json;
+using Newtonsoft.Json.Converters;
+using Slack.NetStandard.Emums;
 using Slack.NetStandard.Messages;
 using Slack.NetStandard.Messages.Blocks;
 using System.Linq;
@@ -39,6 +41,12 @@ public class StopStreamRequest
     /// </summary>
     [JsonProperty("metadata",NullValueHandling = NullValueHandling.Ignore)]
     public MessageMetadata Metadata { get; set; }
+
+    /// <summary>
+    /// The agent session status to set after stopping the stream. Slack defaults to active when not provided.
+    /// </summary>
+    [JsonProperty("session_status", NullValueHandling = NullValueHandling.Ignore), JsonConverter(typeof(StringEnumConverter))]
+    public AgentSessionStatus? SessionStatus { get; set; }
 
     public bool ShouldSerializeBlocks() => Blocks?.Any() ?? false;
     public bool ShouldSerializeChunks() => Chunks?.Any() ?? false;

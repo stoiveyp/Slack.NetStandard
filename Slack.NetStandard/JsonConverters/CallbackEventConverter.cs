@@ -110,8 +110,12 @@ namespace Slack.NetStandard.JsonConverters
                 UserStatusChanged.EventType => new UserStatusChanged(),
                 UserProfileChanged.EventType => new UserProfileChanged(),
                 FunctionExecuted.EventType => new FunctionExecuted(),
+#pragma warning disable CS0618 // assistant_thread_started is kept for apps still on assistant_view
                 AssistantThreadStarted.EventType => new AssistantThreadStarted(),
+#pragma warning restore CS0618
                 AssistantThreadContextChanged.EventType => new AssistantThreadContextChanged(),
+                AgentSessionStopped.EventType => new AgentSessionStopped(),
+                AgentSessionTitleChanged.EventType => new AgentSessionTitleChanged(),
                 _ => new CallbackEvent()
             };
         }

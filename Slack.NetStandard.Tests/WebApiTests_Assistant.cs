@@ -81,6 +81,7 @@ namespace Slack.NetStandard.Tests
                 });
         }
 
+#pragma warning disable CS0618 // legacy assistant.threads.* methods
         [Fact]
         public async Task SetTitle()
         {
@@ -107,5 +108,6 @@ namespace Slack.NetStandard.Tests
                     jo.CompareJArray("loading_messages", "Load1", "Load2");
                 });
         }
+#pragma warning restore CS0618
     }
 }

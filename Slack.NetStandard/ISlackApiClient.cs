@@ -52,6 +52,8 @@ namespace Slack.NetStandard
 
         IAssistantApi Assistant { get; }
 
+        IAgentsApi Agents { get; }
+
         IWorkflowsApi Workflows { get; }
 
         ISlackListsApi SlackLists { get; }

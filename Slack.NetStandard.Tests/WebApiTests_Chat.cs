@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using Newtonsoft.Json.Linq;
+using Slack.NetStandard.Emums;
 using Slack.NetStandard.Messages;
 using Slack.NetStandard.Messages.Blocks;
 using Slack.NetStandard.Messages.Elements;
@@ -222,6 +223,7 @@ namespace Slack.NetStandard.Tests
                     Channel = "C024BE91L",
                     Timestamp = "1401383885.000061",
                     MarkdownText = newText,
+                    SessionStatus = AgentSessionStatus.Suspended,
                     Blocks = new List<IMessageBlock>
                     {
                         new ContextActions(new IconButton("trash", "Remove", "a_trash"),
@@ -237,6 +239,7 @@ namespace Slack.NetStandard.Tests
                     Assert.Equal("C024BE91L", jobject.Value<string>("channel"));
                     Assert.Equal("1401383885.000061", jobject.Value<string>("ts"));
                     Assert.Equal(newText, jobject.Value<string>("markdown_text"));
+                    Assert.Equal("suspended", jobject.Value<string>("session_status"));
                 },
                 new StopStreamResponse { OK = true, Channel = "C024BE91L", Timestamp = "1401383885.000061", Message = new Message()
                 {

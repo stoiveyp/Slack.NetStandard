@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using Newtonsoft.Json;
 using Slack.NetStandard.Interaction;
@@ -9,6 +10,16 @@ public class Features
 {
     [JsonProperty("app_home",NullValueHandling = NullValueHandling.Ignore)]
     public AppHomeFeature AppHome { get; set; }
+
+    /// <summary>
+    /// Settings for the Agent messaging experience. Switching an app from assistant_view to agent_view cannot be reversed.
+    /// </summary>
+    [JsonProperty("agent_view", NullValueHandling = NullValueHandling.Ignore)]
+    public AgentViewFeature AgentView { get; set; }
+
+    [Obsolete("assistant_view is deprecated and will be removed in February 2027. Use AgentView (agent_view) instead. See https://docs.slack.dev/ai/migrating-to-agent-messaging")]
+    [JsonProperty("assistant_view", NullValueHandling = NullValueHandling.Ignore)]
+    public AssistantViewFeature AssistantView { get; set; }
 
     [JsonProperty("bot_user",NullValueHandling = NullValueHandling.Ignore)]
     public BotUserFeature BotUser { get; set; }

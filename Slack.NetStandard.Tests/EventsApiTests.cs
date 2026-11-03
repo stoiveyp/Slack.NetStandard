@@ -529,18 +529,36 @@ namespace Slack.NetStandard.Tests
             Assert.Null(result.OtherFields);
         }
 
+#pragma warning disable CS0618 // legacy assistant_view event
         [Fact]
         public void AssistantThreadStarted()
         {
             var result = Utility.AssertSubType<CallbackEvent, AssistantThreadStarted>("Events_AssistantThreadStarted.json");
             Assert.Null(result.OtherFields);
         }
+#pragma warning restore CS0618
 
         [Fact]
         public void AssistantThreadContextChanged()
         {
             var result = Utility.AssertSubType<CallbackEvent, AssistantThreadContextChanged>("Events_AssistantThreadContextChanged.json");
             Assert.Null(result.OtherFields);
+        }
+
+        [Fact]
+        public void AgentSessionStopped()
+        {
+            var result = Utility.AssertSubType<CallbackEvent, AgentSessionStopped>("Events_AgentSessionStopped.json");
+            Assert.Null(result.OtherFields);
+            Assert.Equal("1782234987.693923", Assert.Single(result.StreamingMessageTimestamps));
+        }
+
+        [Fact]
+        public void AgentSessionTitleChanged()
+        {
+            var result = Utility.AssertSubType<CallbackEvent, AgentSessionTitleChanged>("Events_AgentSessionTitleChanged.json");
+            Assert.Null(result.OtherFields);
+            Assert.Equal("Scuba diving research", result.PreviousTitle);
         }
 
         [Fact]

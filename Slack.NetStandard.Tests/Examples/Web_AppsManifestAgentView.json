@@ -1,0 +1,17 @@
+{
+  "agent_view": {
+    "agent_description": "Helps you plan dives",
+    "suggested_prompts": [
+      {
+        "title": "User help",
+        "message": "How do I use this awesome app?"
+      }
+    ],
+    "actions": [
+      {
+        "name": "plan",
+        "description": "Plan a dive"
+      }
+    ]
+  }
+}

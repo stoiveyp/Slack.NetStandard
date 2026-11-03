@@ -90,6 +90,9 @@ namespace Slack.NetStandard
         private IAssistantApi _assistant;
         public IAssistantApi Assistant => _assistant ??= new AssistantApi(this);
 
+        private IAgentsApi _agents;
+        public IAgentsApi Agents => _agents ??= new AgentsApi(this);
+
         private IWorkflowsApi _workflows;
         public IWorkflowsApi Workflows => _workflows ??= new WorkflowsApi(this);
 
