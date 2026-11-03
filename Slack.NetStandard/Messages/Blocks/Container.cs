@@ -22,6 +22,10 @@ namespace Slack.NetStandard.Messages.Blocks
         [JsonProperty("title", NullValueHandling = NullValueHandling.Ignore)]
         public PlainText Title { get; set; }
         
+        /// <summary>Rich text title. Takes precedence over <see cref="Title"/> when both are set.</summary>
+        [JsonProperty("rich_text_title", NullValueHandling = NullValueHandling.Ignore)]
+        public RichText RichTextTitle { get; set; }
+
         [JsonProperty("subtitle", NullValueHandling = NullValueHandling.Ignore)]
         public TextObject Subtitle { get; set; }
         
@@ -45,6 +49,10 @@ namespace Slack.NetStandard.Messages.Blocks
         
         [JsonProperty("default_collapsed", NullValueHandling = NullValueHandling.Ignore)]
         public bool? DefaultCollapsed { get; set; }
+
+        /// <summary>Shows a divider under the header. Only applies when the container is not collapsible.</summary>
+        [JsonProperty("has_header_divider", NullValueHandling = NullValueHandling.Ignore)]
+        public bool? HasHeaderDivider { get; set; }
         
     }
     

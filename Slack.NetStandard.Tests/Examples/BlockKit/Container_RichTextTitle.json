@@ -1,0 +1,14 @@
+{
+  "type": "container",
+  "rich_text_title": {
+    "type": "rich_text",
+    "elements": [
+      {
+        "type": "rich_text_section",
+        "elements": [ { "type": "text", "text": "Title", "style": { "bold": true } } ]
+      }
+    ]
+  },
+  "has_header_divider": true,
+  "child_blocks": [ { "type": "divider" } ]
+}

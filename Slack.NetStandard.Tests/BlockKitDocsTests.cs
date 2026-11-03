@@ -27,6 +27,28 @@ namespace Slack.NetStandard.Tests
         }
 
         [Fact]
+        public void ContainerRichTextTitle()
+        {
+            var container = Utility.AssertSubType<IMessageBlock, Container>("BlockKit/Container_RichTextTitle.json");
+            Assert.NotNull(container.RichTextTitle);
+            Assert.True(container.HasHeaderDivider);
+        }
+
+        [Fact]
+        public void TaskCardHideTitle()
+        {
+            var card = Utility.AssertSubType<IMessageBlock, TaskCard>("BlockKit/TaskCard_HideTitle.json");
+            Assert.True(card.HideTitle);
+        }
+
+        [Fact]
+        public void DecimalChartValues()
+        {
+            var json = Newtonsoft.Json.JsonConvert.SerializeObject(new DataPoint { Value = -1.5 });
+            Assert.Contains("-1.5", json);
+        }
+
+        [Fact]
         public void AlertSuccess()
         {
             var alert = Utility.AssertSubType<IMessageBlock, Alert>("BlockKit/Alert_Success.json");

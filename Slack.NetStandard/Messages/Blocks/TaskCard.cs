@@ -31,6 +31,10 @@ namespace Slack.NetStandard.Messages.Blocks
         [JsonConverter(typeof(StringEnumConverter))]
         public TaskCardStatus Status { get; set; }
 
+        /// <summary>Hides the title and shows <see cref="Details"/> on top. <see cref="Title"/> is still required.</summary>
+        [JsonProperty("hide_title", NullValueHandling = NullValueHandling.Ignore)]
+        public bool? HideTitle { get; set; }
+
         [JsonProperty("details", NullValueHandling = NullValueHandling.Ignore)]
         public RichText Details { get; set; }
 
