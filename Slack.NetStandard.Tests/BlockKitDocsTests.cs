@@ -62,10 +62,41 @@ namespace Slack.NetStandard.Tests
         }
 
         [Fact]
+        public void LayoutBlock()
+        {
+            var layout = Utility.AssertSubType<IMessageBlock, Layout>("BlockKit/Layout.json");
+            Assert.Equal(LayoutGridLines.Rows, layout.GridLines);
+            Assert.Equal(LayoutItemWidth.Wide, layout.Rows[0].Items[0].Width);
+            Assert.IsType<Section>(layout.Rows[0].Items[0].Block);
+        }
+
+        [Fact]
+        public void DataTableActionCell()
+        {
+            var table = Utility.AssertSubType<IMessageBlock, DataTable>("BlockKit/DataTable_ActionCell.json");
+            var cell = Assert.IsType<ActionCell>(table.Rows[1].Cells[1]);
+            Assert.Equal("open_1", cell.Element.ActionId);
+            Assert.IsType<RawTextCell>(cell.Fallback);
+        }
+
+        [Fact]
         public void AlertSuccess()
         {
             var alert = Utility.AssertSubType<IMessageBlock, Alert>("BlockKit/Alert_Success.json");
             Assert.Equal(AlertLevel.Success, alert.Level);
+        }
+
+        [Fact]
+        public void ConditionBlock()
+        {
+            var condition = Utility.AssertSubType<IMessageBlock, Condition>("BlockKit/Condition.json");
+            Assert.Equal(3, condition.Cases.Count);
+            var rule = condition.Cases[1].Conditions[0];
+            Assert.Equal(ConditionRule.ClientType, rule.Type);
+            Assert.Equal("=", rule.Op);
+            Assert.Equal(ConditionClients.Ios, rule.Value);
+            Assert.IsType<Section>(condition.Cases[2].Blocks[0]);
+            Assert.IsType<Section>(Assert.Single(condition.Default));
         }
     }
 }

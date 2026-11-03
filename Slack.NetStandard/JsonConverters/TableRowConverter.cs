@@ -61,6 +61,19 @@ namespace Slack.NetStandard.JsonConverters
                         tableRow.Cells.Add(new RawTextCell(jObject.Value<string>("text")));
                         break;
                     }
+                    case "action_cell":
+                    {
+                        var cell = new ActionCell
+                        {
+                            Element = jObject["element"]?.ToObject<Slack.NetStandard.Messages.Elements.Button>(serializer)
+                        };
+                        if (jObject["fallback"] is JObject fallback)
+                        {
+                            cell.Fallback = ParseFallback(fallback);
+                        }
+                        tableRow.Cells.Add(cell);
+                        break;
+                    }
                     case "rich_text":
                     {
                         var richItem = new RichText();
@@ -74,6 +87,28 @@ namespace Slack.NetStandard.JsonConverters
             }
 
             return tableRow;
+        }
+
+        private static ITableRowCell ParseFallback(JObject fallback)
+        {
+            switch (fallback.Value<string>("type"))
+            {
+                case "raw_text":
+                    return new RawTextCell(fallback.Value<string>("text"));
+                case "raw_number":
+                {
+                    var text = fallback.Value<string>("text");
+                    var value = fallback["value"];
+                    if (value == null) return null;
+                    if (value.Type == JTokenType.Integer)
+                    {
+                        return text != null ? new RawNumberCell(value.Value<int>(), text) : new RawNumberCell(value.Value<int>());
+                    }
+                    return text != null ? new RawNumberCell(value.Value<decimal>(), text) : new RawNumberCell(value.Value<decimal>());
+                }
+                default:
+                    return null;
+            }
         }
 
         public override void WriteJson(JsonWriter writer, TableRow value, JsonSerializer serializer)
