@@ -1,0 +1,25 @@
+{
+  "ok": true,
+  "canvas_id": "F1234567890",
+  "title": "Migration plan",
+  "content": "# Migration plan\n\n1. Inventory cron jobs…",
+  "comments": [
+    {
+      "id": "An12345",
+      "ts": "1717180000.000100",
+      "user_id": "U2345678901",
+      "text": "Can we do the billing jobs last?",
+      "quoted_text": "1. Inventory cron jobs",
+      "is_resolved": false,
+      "replies": [
+        {
+          "ts": "1717180100.000200",
+          "user_id": "U3456789012",
+          "text": "+1, those are the riskiest"
+        }
+      ],
+      "has_more_replies": false
+    }
+  ],
+  "has_more_comments": false
+}

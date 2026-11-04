@@ -60,6 +60,7 @@ namespace Slack.NetStandard
 
         IEntityApi Entity { get; }
         IBlocksApi Blocks { get; }
+        ISlackbotApi Slackbot { get; }
 
         Task<WebApiResponse> Test(object data);
     }

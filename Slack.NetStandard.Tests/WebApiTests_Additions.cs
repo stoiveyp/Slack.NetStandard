@@ -205,5 +205,242 @@ namespace Slack.NetStandard.Tests
                 Assert.Null(jo["comment"]);
             });
         }
+
+        // ---- slackbot.skills
+
+        [Fact]
+        public async Task Slackbot_Skills_Create()
+        {
+            var response = await Utility.AssertWebApi(c => c.Slackbot.Skills.Create(new Slack.NetStandard.WebApi.Slackbot.SlackbotSkillCreateRequest
+            {
+                DisplayName = "Daily priorities",
+                Instructions = "# Purpose",
+                Category = Slack.NetStandard.WebApi.Slackbot.SlackbotSkillCategory.Productivity,
+                McpServers = { new Slack.NetStandard.WebApi.Slackbot.SlackbotSkillMcpServer { AppId = "A0123ABCD" } }
+            }), "slackbot.skills.create", "Web/SlackbotSkill.json", jo =>
+            {
+                Assert.Equal("Daily priorities", jo.Value<string>("display_name"));
+                Assert.Equal("productivity", jo.Value<string>("category"));
+                Assert.Null(jo["canvas_id"]);
+                Assert.Equal("A0123ABCD", jo.Value<JArray>("mcp_servers")[0].Value<string>("app_id"));
+            });
+            Assert.Equal("F0123ABCD", response.Skill.Id);
+            Assert.Null(response.Skill.Name);
+        }
+
+        [Fact]
+        public async Task Slackbot_Skills_Update_ClearMcpServers()
+        {
+            await Utility.AssertWebApi(c => c.Slackbot.Skills.Update(new Slack.NetStandard.WebApi.Slackbot.SlackbotSkillUpdateRequest
+            {
+                SkillId = "F0123ABCD",
+                Description = "",
+                ReplaceMcpServers = true
+            }), "slackbot.skills.update", "Web/SlackbotSkill.json", jo =>
+            {
+                Assert.Equal("F0123ABCD", jo.Value<string>("skill_id"));
+                Assert.Equal("", jo.Value<string>("description"));
+                Assert.Empty(jo.Value<JArray>("mcp_servers"));
+                Assert.Null(jo["display_name"]);
+            });
+        }
+
+        [Fact]
+        public async Task Slackbot_Skills_Update_Untouched_McpServers_Not_Sent()
+        {
+            await Utility.AssertWebApi(c => c.Slackbot.Skills.Update(new Slack.NetStandard.WebApi.Slackbot.SlackbotSkillUpdateRequest
+            {
+                SkillId = "F0123ABCD",
+                DisplayName = "New"
+            }), "slackbot.skills.update", "Web/SlackbotSkill.json", jo => Assert.Null(jo["mcp_servers"]));
+        }
+
+        [Fact]
+        public async Task Slackbot_Skills_Delete()
+        {
+            await Utility.AssertWebApi(c => c.Slackbot.Skills.Delete("F0123ABCD"), "slackbot.skills.delete", jo =>
+            {
+                Assert.Single(jo.Children());
+                Assert.Equal("F0123ABCD", jo.Value<string>("skill_id"));
+            });
+        }
+
+        [Fact]
+        public async Task Slackbot_Skills_Info()
+        {
+            var response = await Utility.AssertWebApi(c => c.Slackbot.Skills.Info("F0123ABCD"), "slackbot.skills.info", "Web/SlackbotSkill.json",
+                jo => Assert.Equal("F0123ABCD", jo.Value<string>("skill_id")));
+            Assert.StartsWith("# Purpose", response.Skill.Instructions);
+        }
+
+        [Fact]
+        public async Task Slackbot_Skills_List()
+        {
+            var response = await Utility.AssertWebApi(c => c.Slackbot.Skills.List(new Slack.NetStandard.WebApi.Slackbot.SlackbotSkillListRequest
+            {
+                Filter = Slack.NetStandard.WebApi.Slackbot.SlackbotSkillFilter.Owned,
+                Limit = 10
+            }), "slackbot.skills.list", "Web/SlackbotSkillList.json", jo =>
+            {
+                Assert.Equal("owned", jo.Value<string>("filter"));
+                Assert.Equal(10, jo.Value<int>("limit"));
+            });
+            Assert.Equal("dGVhbTpDMDYxRkE1UEI=", response.ResponseMetadata.NextCursor);
+            Assert.Single(response.Skills);
+        }
+
+        [Fact]
+        public async Task Slackbot_Skills_Library()
+        {
+            await Utility.AssertWebApi(c => c.Slackbot.Skills.Library.Add("F0123ABCD"), "slackbot.skills.library.add", jo => Assert.Equal("F0123ABCD", jo.Value<string>("skill_id")));
+            await Utility.AssertWebApi(c => c.Slackbot.Skills.Library.Remove("F0123ABCD"), "slackbot.skills.library.remove", jo => Assert.Equal("F0123ABCD", jo.Value<string>("skill_id")));
+        }
+
+        // ---- agents.conversations
+
+        [Fact]
+        public async Task Agents_Conversations_Create()
+        {
+            var response = await Utility.AssertWebApi(c => c.Agents.Conversations.Create(new Slack.NetStandard.WebApi.Agents.AgentConversationCreateRequest
+            {
+                Name = "Help me debug",
+                SessionId = "ses_abc123",
+                IsPrivate = true,
+                OriginChannelId = "C1234567890",
+                OriginMessageTimestamp = "1234567890.123456"
+            }), "agents.conversations.create", "Web/AgentsConversationCreate.json", jo =>
+            {
+                Assert.Equal("ses_abc123", jo.Value<string>("session_id"));
+                Assert.True(jo.Value<bool>("is_private"));
+                Assert.Equal("1234567890.123456", jo.Value<string>("origin_message_ts"));
+                Assert.Null(jo["team_id"]);
+            });
+            Assert.Equal("C9876543210", response.ChannelId);
+        }
+
+        [Fact]
+        public async Task Agents_Conversations_Archive()
+        {
+            await Utility.AssertWebApi(c => c.Agents.Conversations.Archive("C9876543210"), "agents.conversations.archive", jo =>
+            {
+                Assert.Single(jo.Children());
+                Assert.Equal("C9876543210", jo.Value<string>("channel_id"));
+            });
+        }
+
+        [Fact]
+        public async Task Agents_Conversations_GetCanvas()
+        {
+            var response = await Utility.AssertWebApi(c => c.Agents.Conversations.GetCanvas(new Slack.NetStandard.WebApi.Agents.AgentCanvasRequest
+            {
+                Channel = "C9876543210",
+                CanvasId = "F1234567890",
+                IncludeResolved = true
+            }), "agents.conversations.getCanvas", "Web/AgentsGetCanvas.json", jo =>
+            {
+                Assert.Equal("C9876543210", jo.Value<string>("channel"));
+                Assert.Equal("F1234567890", jo.Value<string>("canvas_id"));
+                Assert.True(jo.Value<bool>("include_resolved"));
+            });
+            Assert.Equal("Migration plan", response.Title);
+            Assert.Equal("+1, those are the riskiest", response.Comments.Single().Replies.Single().Text);
+        }
+
+        [Fact]
+        public async Task Agents_Conversations_SetCanvasContent()
+        {
+            var response = await Utility.AssertWebApi(c => c.Agents.Conversations.SetCanvasContent(new Slack.NetStandard.WebApi.Agents.AgentSetCanvasContentRequest
+            {
+                Channel = "C9876543210",
+                CanvasId = "F1234567890",
+                Content = "# Migration plan"
+            }), "agents.conversations.setCanvasContent", "Web/AgentsSetCanvasContent.json", jo => Assert.Equal("# Migration plan", jo.Value<string>("content")));
+            Assert.Equal(2, response.SectionsChangedCount);
+        }
+
+        [Fact]
+        public async Task Agents_Conversations_SetCommands()
+        {
+            var request = new Slack.NetStandard.WebApi.Agents.AgentSetCommandsRequest { ChannelId = "C9876543210" };
+            request.Commands.Add(new Slack.NetStandard.WebApi.Agents.AgentCommand("plan", "Make a plan", "[title]"));
+            var response = await Utility.AssertWebApi(c => c.Agents.Conversations.SetCommands(request), "agents.conversations.setCommands", "Web/AgentsSetCommands.json", jo =>
+            {
+                var command = jo.Value<JArray>("commands")[0];
+                Assert.Equal("plan", command.Value<string>("name"));
+                Assert.Equal("[title]", command.Value<string>("argument_hint"));
+            });
+            Assert.Equal(3, response.CommandCount);
+        }
+
+        [Fact]
+        public async Task Agents_Conversations_SetCommands_Empty_Clears()
+        {
+            await Utility.AssertWebApi(c => c.Agents.Conversations.SetCommands(new Slack.NetStandard.WebApi.Agents.AgentSetCommandsRequest { ChannelId = "C1" }),
+                "agents.conversations.setCommands", "Web/AgentsSetCommands.json", jo => Assert.Empty(jo.Value<JArray>("commands")));
+        }
+
+        [Fact]
+        public async Task Agents_Conversations_SetProperties()
+        {
+            var request = new Slack.NetStandard.WebApi.Agents.AgentSetPropertiesRequest
+            {
+                ChannelId = "C9876543210",
+                CodeChannel = new Slack.NetStandard.WebApi.Agents.AgentCodeChannelProperties
+                {
+                    ContextBarItems = { new Slack.NetStandard.WebApi.Agents.AgentContextBarItem { Key = "repo", Label = "Repository", Url = "https://example.com/repo" } }
+                }
+            };
+            await Utility.AssertWebApi(c => c.Agents.Conversations.SetProperties(request), "agents.conversations.setProperties", "Web/AgentsConversationCreate.json", jo =>
+            {
+                Assert.Equal("repo", jo["code_channel"]["context_bar_items"][0].Value<string>("key"));
+                Assert.Null(jo["agent_resource"]);
+            });
+        }
+
+        [Fact]
+        public async Task Agents_Conversations_SetView()
+        {
+            var response = await Utility.AssertWebApi(c => c.Agents.Conversations.SetView(new Slack.NetStandard.WebApi.Agents.AgentSetViewRequest
+            {
+                ChannelId = "C9876543210",
+                Type = Slack.NetStandard.WebApi.Agents.AgentViewType.BlockKit,
+                ViewKey = "plan",
+                Blocks = { new Header("Plan") },
+                Name = "Plan",
+                ContentSecurityPolicy = new Slack.NetStandard.WebApi.Agents.AgentViewContentSecurityPolicy { ResourceDomains = { "https://cdn.example.com" } }
+            }), "agents.conversations.setView", "Web/AgentsSetView.json", jo =>
+            {
+                Assert.Equal("block_kit", jo.Value<string>("type"));
+                Assert.Equal("header", jo.Value<JArray>("blocks")[0].Value<string>("type"));
+                Assert.Equal("https://cdn.example.com", jo["csp"]["resource_domains"][0].Value<string>());
+                Assert.Null(jo["content"]);
+            });
+            Assert.Equal("Ct1234567890", response.ViewId);
+            Assert.Equal(1, response.ContentVersion);
+        }
+
+        [Fact]
+        public async Task Agents_Conversations_ListViews()
+        {
+            var response = await Utility.AssertWebApi(c => c.Agents.Conversations.ListViews("C9876543210"), "agents.conversations.listViews", "Web/AgentsListViews.json",
+                jo => Assert.Equal("C9876543210", jo.Value<string>("channel_id")));
+            Assert.Equal(2, response.Views.Count);
+            Assert.Null(response.Views[1].ViewKey);
+        }
+
+        [Fact]
+        public async Task Agents_Conversations_RemoveView()
+        {
+            var response = await Utility.AssertWebApi(c => c.Agents.Conversations.RemoveView(new Slack.NetStandard.WebApi.Agents.AgentRemoveViewRequest
+            {
+                ChannelId = "C9876543210",
+                ViewKey = "plan"
+            }), "agents.conversations.removeView", "Web/AgentsRemoveView.json", jo =>
+            {
+                Assert.Equal("plan", jo.Value<string>("view_key"));
+                Assert.Null(jo["view_id"]);
+            });
+            Assert.Equal("T1234567890", response.ViewId);
+        }
     }
 }

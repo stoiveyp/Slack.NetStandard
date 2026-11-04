@@ -1,0 +1,36 @@
+{
+  "ok": true,
+  "skills": [
+    {
+      "id": "F0123ABCD",
+      "type": "canvas",
+      "display_name": "Daily priorities",
+      "name": null,
+      "description": "Reviews information from Slack and your calendar to suggest priorities for the day.",
+      "category": "productivity",
+      "example_prompt": "Run {skill} for today",
+      "instructions": null,
+      "visibility": "anyone_can_view",
+      "is_official": true,
+      "access": "write",
+      "mcp_servers": [
+        {
+          "service_type": "app",
+          "app_id": "A0123ABCD",
+          "server_id": "Amcp0456EFGH",
+          "display_name": "Google Calendar",
+          "is_available": true
+        }
+      ],
+      "usage_count": 1840,
+      "library_count": 312,
+      "creator_id": "U0123ABCD",
+      "date_created": 1790000000,
+      "date_updated": 1790100000,
+      "permalink": "https://example.slack.com/docs/T0123ABCD/F0123ABCD"
+    }
+  ],
+  "response_metadata": {
+    "next_cursor": "dGVhbTpDMDYxRkE1UEI="
+  }
+}
