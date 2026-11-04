@@ -1,0 +1,18 @@
+{
+  "type": "entity_comments_requested",
+  "user": "U0123456",
+  "external_ref": {
+    "id": "123",
+    "type": "document"
+  },
+  "entity_url": "https://example.com/document/123",
+  "link": {
+    "url": "https://example.com/document/123",
+    "domain": "example.com"
+  },
+  "cursor": "dXNlcjpVMDYxTkZUVDI=",
+  "limit": 20,
+  "thread_root_id": "comment-42",
+  "event_ts": "1700001891.279278",
+  "trigger_id": "13345224609.738474920.8088930838d88f008e0"
+}

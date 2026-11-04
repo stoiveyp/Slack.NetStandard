@@ -1,0 +1,7 @@
+{
+  "type": "user_connection",
+  "subtype": "disconnect",
+  "enterprise_id": "E012A3BC4DE",
+  "user": "U012A3BC4DE",
+  "event_ts": "1764264317.061589"
+}

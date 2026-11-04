@@ -567,5 +567,59 @@ namespace Slack.NetStandard.Tests
             var result = Utility.AssertSubType<CallbackEvent, EntityDetailsRequested>("Events_EntityDetailsRequested.json");
             Assert.Null(result.OtherFields);
         }
+
+        [Fact]
+        public void EventAppInstalled()
+        {
+            Utility.AssertSubType<CallbackEvent, AppInstalled>("Events/AppInstalled.json");
+        }
+
+        [Fact]
+        public void EventAppDeleted()
+        {
+            Utility.AssertSubType<CallbackEvent, AppDeleted>("Events/AppDeleted.json");
+        }
+
+        [Fact]
+        public void EventAppUninstalledTeam()
+        {
+            Utility.AssertSubType<CallbackEvent, AppUninstalledTeam>("Events/AppUninstalledTeam.json");
+        }
+
+        [Fact]
+        public void EventAppContextChanged()
+        {
+            Utility.AssertSubType<CallbackEvent, AppContextChanged>("Events/AppContextChanged.json");
+        }
+
+        [Fact]
+        public void EventEntityCommentsRequested()
+        {
+            Utility.AssertSubType<CallbackEvent, EntityCommentsRequested>("Events/EntityCommentsRequested.json");
+        }
+
+        [Fact]
+        public void EventUserConnectionConnect()
+        {
+            Utility.AssertSubType<CallbackEvent, UserConnection>("Events/UserConnectionConnect.json");
+        }
+
+        [Fact]
+        public void EventUserConnectionDisconnect()
+        {
+            Utility.AssertSubType<CallbackEvent, UserConnection>("Events/UserConnectionDisconnect.json");
+        }
+
+        [Fact]
+        public void EventUserGuestStatusChanged()
+        {
+            Utility.AssertSubType<CallbackEvent, UserGuestStatusChanged>("Events/UserGuestStatusChanged.json", "cache_ts"); // the reference documents cache_ts as a number here, as a string for other user events
+        }
+
+        [Fact]
+        public void EventSharedChannelInviteRequested()
+        {
+            Utility.AssertSubType<CallbackEvent, SharedChannelInviteRequested>("Events/SharedChannelInviteRequested.json");
+        }
     }
 }

@@ -36,6 +36,14 @@ namespace Slack.NetStandard.JsonConverters
         {
             return type switch
             {
+                AppContextChanged.EventType => new AppContextChanged(),
+                AppDeleted.EventType => new AppDeleted(),
+                AppInstalled.EventType => new AppInstalled(),
+                AppUninstalledTeam.EventType => new AppUninstalledTeam(),
+                EntityCommentsRequested.EventType => new EntityCommentsRequested(),
+                SharedChannelInviteRequested.EventType => new SharedChannelInviteRequested(),
+                UserConnection.EventType => new UserConnection(),
+                UserGuestStatusChanged.EventType => new UserGuestStatusChanged(),
                 AppHomeOpened.EventType => new AppHomeOpened(),
                 AppMention.EventType => new AppMention(),
                 AppRequested.EventType => new AppRequested(),
