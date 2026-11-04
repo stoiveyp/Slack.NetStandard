@@ -139,6 +139,18 @@ namespace Slack.NetStandard.JsonConverters
                 MeMessage.MessageSubType => new MeMessage(),
                 EkmAccessDenied.MessageSubType => new EkmAccessDenied(),
                 BotMessage.MessageSubType => new BotMessage(),
+                ChannelJoin.MessageSubType => new ChannelJoin(),
+                ChannelLeave.MessageSubType => new ChannelLeave(),
+                ChannelTopic.MessageSubType => new ChannelTopic(),
+                ChannelPurpose.MessageSubType => new ChannelPurpose(),
+                ChannelName.MessageSubType => new ChannelName(),
+                ChannelArchiveMessage.MessageSubType => new ChannelArchiveMessage(),
+                ChannelUnarchiveMessage.MessageSubType => new ChannelUnarchiveMessage(),
+                ChannelConvertToPrivate.MessageSubType => new ChannelConvertToPrivate(),
+                ChannelConvertToPublic.MessageSubType => new ChannelConvertToPublic(),
+                ReminderAdd.MessageSubType => new ReminderAdd(),
+                PinnedItemMessage.MessageSubType => new PinnedItemMessage(),
+                UnpinnedItemMessage.MessageSubType => new UnpinnedItemMessage(),
                 _ => (IMessageCallbackEvent)new MessageCallbackEvent()
             };
         }

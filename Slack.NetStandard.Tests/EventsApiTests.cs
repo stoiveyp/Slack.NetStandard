@@ -621,5 +621,71 @@ namespace Slack.NetStandard.Tests
         {
             Utility.AssertSubType<CallbackEvent, SharedChannelInviteRequested>("Events/SharedChannelInviteRequested.json");
         }
+
+        [Fact]
+        public void EventChannelJoin()
+        {
+            Utility.AssertSubType<ICallbackEvent, ChannelJoin>("Events/ChannelJoin.json");
+        }
+
+        [Fact]
+        public void EventChannelLeave()
+        {
+            Utility.AssertSubType<ICallbackEvent, ChannelLeave>("Events/ChannelLeave.json");
+        }
+
+        [Fact]
+        public void EventChannelTopic()
+        {
+            Utility.AssertSubType<ICallbackEvent, ChannelTopic>("Events/ChannelTopic.json");
+        }
+
+        [Fact]
+        public void EventChannelPurpose()
+        {
+            Utility.AssertSubType<ICallbackEvent, ChannelPurpose>("Events/ChannelPurpose.json");
+        }
+
+        [Fact]
+        public void EventChannelName()
+        {
+            Utility.AssertSubType<ICallbackEvent, ChannelName>("Events/ChannelName.json");
+        }
+
+        [Fact]
+        public void EventChannelArchiveMessage()
+        {
+            Utility.AssertSubType<ICallbackEvent, ChannelArchiveMessage>("Events/ChannelArchiveMessage.json");
+        }
+
+        [Fact]
+        public void EventChannelConvertToPrivate()
+        {
+            Utility.AssertSubType<ICallbackEvent, ChannelConvertToPrivate>("Events/ChannelConvertToPrivate.json");
+        }
+
+        [Fact]
+        public void EventReminderAdd()
+        {
+            Utility.AssertSubType<ICallbackEvent, ReminderAdd>("Events/ReminderAdd.json");
+        }
+
+        [Fact]
+        public void EventPinnedItemMessage()
+        {
+            Utility.AssertSubType<ICallbackEvent, PinnedItemMessage>("Events/PinnedItemMessage.json");
+        }
+
+        [Fact]
+        public void EventUnpinnedItemMessage()
+        {
+            Utility.AssertSubType<ICallbackEvent, UnpinnedItemMessage>("Events/UnpinnedItemMessage.json");
+        }
+
+        [Fact]
+        public void EventAppMentionDocument()
+        {
+            Utility.AssertSubType<CallbackEvent, AppMention>("Events/AppMentionDocument.json");
+        }
     }
 }
