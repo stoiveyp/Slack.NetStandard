@@ -37,40 +37,4 @@ namespace Slack.NetStandard.EventsApi.CallbackEvents
         [JsonProperty("email", NullValueHandling = NullValueHandling.Ignore)]
         public string Email { get; set; }
     }
-
-    public class SharedChannelTeam
-    {
-        [JsonProperty("id", NullValueHandling = NullValueHandling.Ignore)]
-        public string Id { get; set; }
-
-        [JsonProperty("name", NullValueHandling = NullValueHandling.Ignore)]
-        public string Name { get; set; }
-
-        [JsonProperty("avatar_base_url", NullValueHandling = NullValueHandling.Ignore)]
-        public string AvatarBaseUrl { get; set; }
-
-        [JsonProperty("domain", NullValueHandling = NullValueHandling.Ignore)]
-        public string Domain { get; set; }
-
-        [JsonProperty("icon", NullValueHandling = NullValueHandling.Ignore)]
-        public SharedChannelTeamIcon Icon { get; set; }
-
-        [JsonProperty("is_verified", NullValueHandling = NullValueHandling.Ignore)]
-        public bool? IsVerified { get; set; }
-
-        [JsonProperty("requires_sponsorship", NullValueHandling = NullValueHandling.Ignore)]
-        public bool? RequiresSponsorship { get; set; }
-
-        [JsonProperty("date_created", NullValueHandling = NullValueHandling.Ignore)]
-        public int? DateCreated { get; set; }
-    }
-
-    public class SharedChannelTeamIcon
-    {
-        [JsonProperty("image_34", NullValueHandling = NullValueHandling.Ignore)]
-        public string Image34 { get; set; }
-
-        [JsonProperty("image_default", NullValueHandling = NullValueHandling.Ignore)]
-        public bool? ImageDefault { get; set; }
-    }
 }

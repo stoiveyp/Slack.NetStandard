@@ -4,6 +4,22 @@ using Slack.NetStandard.WebApi.Teams;
 
 namespace Slack.NetStandard.WebApi
 {
+    internal class TeamExternalTeamsApi : ITeamExternalTeamsApi
+    {
+        private readonly IWebApiClient _client;
+
+        public TeamExternalTeamsApi(IWebApiClient client)
+        {
+            _client = client;
+        }
+
+        public Task<ExternalTeamsListResponse> List(ExternalTeamsListRequest request = null)
+            => _client.MakeJsonCall<ExternalTeamsListRequest, ExternalTeamsListResponse>("team.externalTeams.list", request ?? new ExternalTeamsListRequest());
+
+        public Task<WebApiResponse> Disconnect(string targetTeam)
+            => _client.MakeJsonCall("team.externalTeams.disconnect", new Newtonsoft.Json.Linq.JObject(new Newtonsoft.Json.Linq.JProperty("target_team", targetTeam)));
+    }
+
     internal class TeamApi : ITeamApi
     {
         private readonly IWebApiClient _client;
@@ -12,6 +28,7 @@ namespace Slack.NetStandard.WebApi
         {
             _client = client;
             Billing = new TeamBillingApi(client);
+            ExternalTeams = new TeamExternalTeamsApi(client);
         }
         
         public Task<TeamAccessLogResponse> AccessLogs(long before, string teamId = null)
@@ -69,6 +86,8 @@ namespace Slack.NetStandard.WebApi
         {
             return _client.MakeUrlEncodedCall<PreferenceListResponse>("team.preferences.list");
         }
+
+        public ITeamExternalTeamsApi ExternalTeams { get; }
 
         public ITeamBillingApi Billing { get; }
     }

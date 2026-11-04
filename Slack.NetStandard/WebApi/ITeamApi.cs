@@ -17,5 +17,16 @@ namespace Slack.NetStandard.WebApi
         Task<PreferenceListResponse> GetPreferences();
 
         ITeamBillingApi Billing { get; }
+
+        ITeamExternalTeamsApi ExternalTeams { get; }
+    }
+
+    /// <summary>Slack Connect organizations (scopes conversations.connect:manage and team:read, Enterprise plan).</summary>
+    public interface ITeamExternalTeamsApi
+    {
+        Task<ExternalTeamsListResponse> List(ExternalTeamsListRequest request = null);
+
+        /// <summary>Disconnects an external team.</summary>
+        Task<WebApiResponse> Disconnect(string targetTeam);
     }
 }

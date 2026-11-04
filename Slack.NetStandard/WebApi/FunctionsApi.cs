@@ -12,9 +12,12 @@ internal class FunctionsApi : IFunctionsApi
     {
         _client = client;
         WorkflowSteps = new WorkflowStepsApi(client);
+        Distributions = new FunctionsDistributionsApi(client);
     }
 
     public IWorkflowStepsApi WorkflowSteps { get; }
+
+    public IFunctionsDistributionsApi Distributions { get; }
 
     public Task<WebApiResponse> CompleteSuccess(string functionExecutionId, JObject outputs)
     {

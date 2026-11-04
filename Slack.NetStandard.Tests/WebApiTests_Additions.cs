@@ -442,5 +442,175 @@ namespace Slack.NetStandard.Tests
             });
             Assert.Equal("T1234567890", response.ViewId);
         }
+
+        // ---- Slack Connect and distribution permissions
+
+        [Fact]
+        public async Task Conversations_SetExternalInvitePermissions()
+        {
+            await Utility.AssertWebApi(c => c.Conversations.SetExternalInvitePermissions("C123456", "T726G27TT", Slack.NetStandard.WebApi.Conversations.ExternalInvitePermissionAction.Upgrade),
+                "conversations.externalInvitePermissions.set", jo =>
+                {
+                    Assert.Equal("C123456", jo.Value<string>("channel"));
+                    Assert.Equal("T726G27TT", jo.Value<string>("target_team"));
+                    Assert.Equal("upgrade", jo.Value<string>("action"));
+                });
+        }
+
+        [Fact]
+        public async Task Conversations_RequestSharedInvite_Approve()
+        {
+            var response = await Utility.AssertWebApi(c => c.Conversations.RequestSharedInvite.Approve(new Slack.NetStandard.WebApi.Conversations.RequestSharedInviteApproveRequest
+            {
+                InviteId = "I012345ABCD",
+                IsExternalLimited = true,
+                Message = new Slack.NetStandard.WebApi.Conversations.RequestSharedInviteMessage { Text = "hello", IsOverride = true }
+            }), "conversations.requestSharedInvite.approve", "Web/RequestSharedInvite.json", jo =>
+            {
+                Assert.Equal("I012345ABCD", jo.Value<string>("invite_id"));
+                Assert.True(jo.Value<bool>("is_external_limited"));
+                Assert.True(jo["message"].Value<bool>("is_override"));
+                Assert.Null(jo["channel_id"]);
+            });
+            Assert.Equal("I012345ABCD", response.InviteId);
+        }
+
+        [Fact]
+        public async Task Conversations_RequestSharedInvite_Deny()
+        {
+            await Utility.AssertWebApi(c => c.Conversations.RequestSharedInvite.Deny("I012345ABCD", "Not now"), "conversations.requestSharedInvite.deny", "Web/RequestSharedInvite.json", jo =>
+            {
+                Assert.Equal("I012345ABCD", jo.Value<string>("invite_id"));
+                Assert.Equal("Not now", jo.Value<string>("message"));
+            });
+        }
+
+        [Fact]
+        public async Task Conversations_RequestSharedInvite_List()
+        {
+            var response = await Utility.AssertWebApi(c => c.Conversations.RequestSharedInvite.List(new Slack.NetStandard.WebApi.Conversations.RequestSharedInviteListRequest
+            {
+                IncludeDenied = true,
+                Limit = 50
+            }), "conversations.requestSharedInvite.list", "Web/RequestSharedInviteList.json", jo =>
+            {
+                Assert.True(jo.Value<bool>("include_denied"));
+                Assert.Equal(50, jo.Value<int>("limit"));
+                Assert.Null(jo["invite_ids"]);
+            });
+            Assert.Equal(2, response.InviteRequests.Count);
+            Assert.Equal("acme-corp", response.InviteRequests[0].InvitingTeam.Domain);
+            Assert.Equal("U123456", response.InviteRequests[0].TargetUser.RecipientUserId);
+            Assert.Equal("E12345", response.InviteRequests[1].Channel.Connections.Single().Team.Id);
+            Assert.Equal("aWQ6STAxNkszN0FBQUU=", response.ResponseMetadata.NextCursor);
+        }
+
+        [Fact]
+        public async Task Functions_Distributions_Permissions()
+        {
+            var response = await Utility.AssertWebApi(c => c.Functions.Distributions.Permissions.Add(new Slack.NetStandard.WebApi.Functions.FunctionDistributionRequest
+            {
+                FunctionCallbackId = "my_function",
+                FunctionAppId = "A12345",
+                UserIds = { "U1234", "U2345" }
+            }), "functions.distributions.permissions.add", "Web/FunctionDistribution.json", jo =>
+            {
+                Assert.Equal("my_function", jo.Value<string>("function_callback_id"));
+                Assert.Equal(2, jo.Value<JArray>("user_ids").Count);
+                Assert.Null(jo["function_id"]);
+            });
+            Assert.Equal("named_entities", response.PermissionType);
+            Assert.Equal("joe_smith", response.Users.Single().Username);
+
+            await Utility.AssertWebApi(c => c.Functions.Distributions.Permissions.List(new Slack.NetStandard.WebApi.Functions.FunctionDistributionListRequest { FunctionId = "Fn12345" }),
+                "functions.distributions.permissions.list", "Web/FunctionDistribution.json", jo => Assert.Equal("Fn12345", jo.Value<string>("function_id")));
+
+            await Utility.AssertWebApi(c => c.Functions.Distributions.Permissions.Remove(new Slack.NetStandard.WebApi.Functions.FunctionDistributionRequest { FunctionId = "Fn12345", UserIds = { "U1234" } }),
+                "functions.distributions.permissions.remove", "Web/FunctionDistribution.json", jo => Assert.Equal("U1234", jo.Value<JArray>("user_ids")[0].Value<string>()));
+
+            await Utility.AssertWebApi(c => c.Functions.Distributions.Permissions.Set(new Slack.NetStandard.WebApi.Functions.FunctionDistributionSetRequest
+            {
+                FunctionId = "Fn12345",
+                PermissionType = Slack.NetStandard.WebApi.Functions.FunctionPermissionType.NamedEntities,
+                TeamIds = { "T00000001" },
+                OrgIds = { "E00000001" }
+            }), "functions.distributions.permissions.set", "Web/FunctionDistribution.json", jo =>
+            {
+                Assert.Equal("named_entities", jo.Value<string>("permission_type"));
+                Assert.Equal("T00000001", jo.Value<JArray>("team_ids")[0].Value<string>());
+                Assert.Equal("E00000001", jo.Value<JArray>("org_ids")[0].Value<string>());
+            });
+        }
+
+        // ---- apps, team, users
+
+        [Fact]
+        public async Task Apps_SetIcon_Url()
+        {
+            await Utility.AssertWebApi(c => c.Apps.SetIcon("A12345", "https://example.com/icon.png"), "apps.icon.set", jo =>
+            {
+                Assert.Equal("A12345", jo.Value<string>("app_id"));
+                Assert.Equal("https://example.com/icon.png", jo.Value<string>("url"));
+            });
+        }
+
+        [Fact]
+        public async Task Apps_SetManagedPermissions()
+        {
+            await Utility.AssertWebApi(c => c.Apps.SetManagedPermissions("A12345", "app_owner"), "apps.managed.permissions.set", jo =>
+            {
+                Assert.Equal("A12345", jo.Value<string>("app_id"));
+                Assert.Equal("app_owner", jo.Value<string>("permissions"));
+            });
+        }
+
+        [Fact]
+        public async Task Apps_UpdateUserConnection()
+        {
+            await Utility.AssertWebApi(c => c.Apps.UpdateUserConnection("U12345678", "connected"), "apps.user.connection.update", jo =>
+            {
+                Assert.Equal("U12345678", jo.Value<string>("user_id"));
+                Assert.Equal("connected", jo.Value<string>("status"));
+            });
+        }
+
+        [Fact]
+        public async Task Team_ExternalTeams_List()
+        {
+            var response = await Utility.AssertWebApi(c => c.Team.ExternalTeams.List(new Slack.NetStandard.WebApi.Teams.ExternalTeamsListRequest
+            {
+                Limit = 5,
+                SortField = "last_active_timestamp",
+                ConnectionStatusFilter = Slack.NetStandard.WebApi.Teams.ExternalTeamConnectionStatus.Connected,
+                SlackConnectPrefFilter = { "approved_orgs_only" }
+            }), "team.externalTeams.list", "Web/ExternalTeamsList.json", jo =>
+            {
+                Assert.Equal(5, jo.Value<int>("limit"));
+                Assert.Equal("CONNECTED", jo.Value<string>("connection_status_filter"));
+                Assert.Equal("approved_orgs_only", jo.Value<JArray>("slack_connect_pref_filter")[0].Value<string>());
+                Assert.Null(jo["workspace_filter"]);
+            });
+            Assert.Equal("Sandra Inc.", response.Organizations.Single().TeamName);
+            Assert.Equal(1, response.Organizations.Single().Canvas.TotalCount);
+            Assert.Equal("T123ABC999", response.ResponseMetadata.NextCursor);
+        }
+
+        [Fact]
+        public async Task Team_ExternalTeams_Disconnect()
+        {
+            await Utility.AssertWebApi(c => c.Team.ExternalTeams.Disconnect("T726G27TT"), "team.externalTeams.disconnect", jo =>
+            {
+                Assert.Single(jo.Children());
+                Assert.Equal("T726G27TT", jo.Value<string>("target_team"));
+            });
+        }
+
+        [Fact]
+        public async Task Users_LookupDiscoverableContact()
+        {
+            var response = await Utility.AssertWebApi(c => c.Users.LookupDiscoverableContact("scott@example.com"), "users.discoverableContacts.lookup", "Web/DiscoverableContact.json",
+                jo => Assert.Equal("scott@example.com", jo.Value<string>("email")));
+            Assert.True(response.IsDiscoverable);
+        }
     }
 }

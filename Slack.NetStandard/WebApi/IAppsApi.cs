@@ -20,6 +20,18 @@ namespace Slack.NetStandard.WebApi
         Task<ListActivitiesResponse> ListActivities(ListActivitiesRequest request);
 
         Task<ExternalTokenResponse> GetExternalAuth(string externalTokenId, bool? forceRefresh = null);
+        /// <summary>Sets the icon of an app from a publicly hosted image (apps.icon.set). Requires app_configurations:write.</summary>
+        Task<WebApiResponse> SetIcon(string appId, string url);
+
+        /// <summary>Sets the icon of an app from an image file (apps.icon.set).</summary>
+        Task<WebApiResponse> SetIcon(string appId, MultipartFile image);
+
+        /// <summary>Sets who can interact with a managed app: "everyone" or "app_owner". Only effective before the app is installed.</summary>
+        Task<WebApiResponse> SetManagedPermissions(string appId, string permissions);
+
+        /// <summary>Sets the connection status of a user to the app: "connected" or "disconnected".</summary>
+        Task<WebApiResponse> UpdateUserConnection(string userId, string status);
+
         Task<WebApiResponse> DeleteExternalAuth(string appId = null, string externalTokenId = null, string providerKey = null);
     }
 }

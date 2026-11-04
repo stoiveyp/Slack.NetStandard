@@ -1,11 +1,14 @@
 ﻿using System.Threading.Tasks;
 using Newtonsoft.Json.Linq;
+using Slack.NetStandard.WebApi.Functions;
 
 namespace Slack.NetStandard.WebApi;
 
 public interface IFunctionsApi
 {
     IWorkflowStepsApi WorkflowSteps { get; }
+
+    IFunctionsDistributionsApi Distributions { get; }
 
     /// <summary>Completes a function execution successfully (functions.completeSuccess).</summary>
     Task<WebApiResponse> CompleteSuccess(string functionExecutionId, JObject outputs);

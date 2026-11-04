@@ -6,12 +6,50 @@ using Slack.NetStandard.WebApi.Conversations;
 
 namespace Slack.NetStandard.WebApi
 {
+    internal class ConversationsRequestSharedInviteApi : IConversationsRequestSharedInviteApi
+    {
+        private readonly IWebApiClient _client;
+
+        public ConversationsRequestSharedInviteApi(IWebApiClient client)
+        {
+            _client = client;
+        }
+
+        public Task<RequestSharedInviteResponse> Approve(RequestSharedInviteApproveRequest request)
+            => _client.MakeJsonCall<RequestSharedInviteApproveRequest, RequestSharedInviteResponse>("conversations.requestSharedInvite.approve", request);
+
+        public Task<RequestSharedInviteResponse> Approve(string inviteId)
+            => Approve(new RequestSharedInviteApproveRequest { InviteId = inviteId });
+
+        public Task<RequestSharedInviteResponse> Deny(string inviteId, string message = null)
+        {
+            var jo = new JObject(new JProperty("invite_id", inviteId));
+            if (message != null)
+            {
+                jo.Add(new JProperty("message", message));
+            }
+            return _client.MakeJsonCall<JObject, RequestSharedInviteResponse>("conversations.requestSharedInvite.deny", jo);
+        }
+
+        public Task<RequestSharedInviteListResponse> List(RequestSharedInviteListRequest request = null)
+            => _client.MakeJsonCall<RequestSharedInviteListRequest, RequestSharedInviteListResponse>("conversations.requestSharedInvite.list", request ?? new RequestSharedInviteListRequest());
+    }
+
     internal class ConversationsApi : IConversationsApi
     {
         private readonly IWebApiClient _client;
         internal ConversationsApi(IWebApiClient client)
         {
             _client = client;
+            RequestSharedInvite = new ConversationsRequestSharedInviteApi(client);
+        }
+
+        public IConversationsRequestSharedInviteApi RequestSharedInvite { get; }
+
+        public Task<WebApiResponse> SetExternalInvitePermissions(string channel, string targetTeam, string action)
+        {
+            return _client.MakeJsonCall("conversations.externalInvitePermissions.set",
+                new JObject(new JProperty("channel", channel), new JProperty("target_team", targetTeam), new JProperty("action", action)));
         }
         public Task<WebApiResponse> Archive(string channel)
         {

@@ -19,6 +19,30 @@ namespace Slack.NetStandard.WebApi
         public IAppsManifestApi Manifest { get; }
         public IAppsDataStoreApi Datastore { get; }
 
+        public Task<WebApiResponse> SetIcon(string appId, string url)
+        {
+            return _client.MakeJsonCall("apps.icon.set", new Newtonsoft.Json.Linq.JObject(
+                new Newtonsoft.Json.Linq.JProperty("app_id", appId), new Newtonsoft.Json.Linq.JProperty("url", url)));
+        }
+
+        public Task<WebApiResponse> SetIcon(string appId, MultipartFile image)
+        {
+            return _client.MakeMultiPartCall<WebApiResponse>("apps.icon.set", new Dictionary<string, string> { { "app_id", appId } },
+                new Dictionary<string, MultipartFile> { { "file", image } });
+        }
+
+        public Task<WebApiResponse> SetManagedPermissions(string appId, string permissions)
+        {
+            return _client.MakeJsonCall("apps.managed.permissions.set", new Newtonsoft.Json.Linq.JObject(
+                new Newtonsoft.Json.Linq.JProperty("app_id", appId), new Newtonsoft.Json.Linq.JProperty("permissions", permissions)));
+        }
+
+        public Task<WebApiResponse> UpdateUserConnection(string userId, string status)
+        {
+            return _client.MakeJsonCall("apps.user.connection.update", new Newtonsoft.Json.Linq.JObject(
+                new Newtonsoft.Json.Linq.JProperty("user_id", userId), new Newtonsoft.Json.Linq.JProperty("status", status)));
+        }
+
         public Task<WebApiResponse> Uninstall(string clientId, string clientSecret)
         {
             return _client.MakeUrlEncodedCall("apps.uninstall", new Dictionary<string, string>

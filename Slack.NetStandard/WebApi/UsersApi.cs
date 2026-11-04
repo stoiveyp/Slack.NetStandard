@@ -58,6 +58,12 @@ namespace Slack.NetStandard.WebApi
             return _client.MakeUrlEncodedCall<UserResponse>("users.lookupByEmail", new Dictionary<string, string> { { nameof(email), email } });
         }
 
+        public Task<DiscoverableContactResponse> LookupDiscoverableContact(string email)
+        {
+            return _client.MakeJsonCall<Newtonsoft.Json.Linq.JObject, DiscoverableContactResponse>("users.discoverableContacts.lookup",
+                new Newtonsoft.Json.Linq.JObject(new Newtonsoft.Json.Linq.JProperty("email", email)));
+        }
+
         public Task<WebApiResponse> SetPresence(string presence)
         {
             return _client.MakeUrlEncodedCall("users.setPresence", new Dictionary<string, string> { { nameof(presence), presence } });

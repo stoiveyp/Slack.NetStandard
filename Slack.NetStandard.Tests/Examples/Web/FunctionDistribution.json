@@ -1,0 +1,11 @@
+{
+  "ok": true,
+  "permission_type": "named_entities",
+  "users": [
+    {
+      "user_id": "U01565LTEBD",
+      "username": "joe_smith",
+      "email": "joesmith@salesforce.com"
+    }
+  ]
+}
