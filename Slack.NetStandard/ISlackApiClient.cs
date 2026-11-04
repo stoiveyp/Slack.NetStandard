@@ -59,6 +59,7 @@ namespace Slack.NetStandard
         ISlackListsApi SlackLists { get; }
 
         IEntityApi Entity { get; }
+        IBlocksApi Blocks { get; }
 
         Task<WebApiResponse> Test(object data);
     }

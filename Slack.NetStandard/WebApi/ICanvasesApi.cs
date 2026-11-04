@@ -10,6 +10,7 @@ namespace Slack.NetStandard.WebApi
         Task<WebApiResponse> SetAccess(CanvasSetAccessRequest request);
         Task<WebApiResponse> DeleteAccess(CanvasDeleteAccessRequest request);
         Task<SectionLookupResponse> SectionLookup(string canvasId, LookupCriteria criteria);
+        Task<CanvasContentResponse> GetContent(string canvasId, string contentType = null);
         Task<WebApiResponse> Edit(string canvasId, params CanvasOperation[] changes);
     }
 }

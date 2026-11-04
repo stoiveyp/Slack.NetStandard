@@ -22,6 +22,12 @@ namespace Slack.NetStandard.WebApi
             return _client.SingleValueEncodedCall("canvases.delete", "canvas_id", id);
         }
 
+        public Task<CanvasContentResponse> GetContent(string canvasId, string contentType = null)
+        {
+            return _client.MakeJsonCall<CanvasContentRequest, CanvasContentResponse>("canvases.getContent",
+                new CanvasContentRequest { CanvasId = canvasId, ContentType = contentType });
+        }
+
         public Task<WebApiResponse> DeleteAccess(CanvasDeleteAccessRequest request)
         {
             return _client.MakeJsonCall("canvases.access.delete", request);

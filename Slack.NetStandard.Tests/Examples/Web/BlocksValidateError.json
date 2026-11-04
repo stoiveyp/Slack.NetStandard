@@ -1,0 +1,18 @@
+{
+  "ok": false,
+  "error": "invalid_blocks",
+  "errors": [
+    {
+      "code": "failed_constraint",
+      "message": "unsupported type: invalid",
+      "pointer": "/0/text/type",
+      "constraint": {
+        "type": "enum",
+        "expected": [
+          "plain_text",
+          "mrkdwn"
+        ]
+      }
+    }
+  ]
+}

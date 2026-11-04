@@ -13,6 +13,16 @@ namespace Slack.NetStandard
             _client = client;
         }
 
+        public Task<WebApiResponse> PresentComments(PresentCommentsRequest request)
+        {
+            return _client.MakeJsonCall("entity.presentComments", request);
+        }
+
+        public Task<WebApiResponse> AcknowledgeCommentAction(AcknowledgeCommentActionRequest request)
+        {
+            return _client.MakeJsonCall("entity.acknowledgeCommentAction", request);
+        }
+
         public Task<WebApiResponse> PresentDetails(PresentDetailsRequest request)
         {
             return _client.MakeJsonCall("entity.presentDetails", request);

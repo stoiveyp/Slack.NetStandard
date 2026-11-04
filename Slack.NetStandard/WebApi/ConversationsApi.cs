@@ -86,6 +86,11 @@ namespace Slack.NetStandard.WebApi
                 "conversations.invite", dict);
         }
 
+        public Task<WebApiResponse> Mark(string channel, string ts)
+        {
+            return _client.MakeJsonCall("conversations.mark", new JObject(new JProperty("channel", channel), new JProperty("ts", ts)));
+        }
+
         public Task<ChannelResponse> Join(string channel)
         {
             var dict = new Dictionary<string, string>

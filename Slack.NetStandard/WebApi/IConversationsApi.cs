@@ -22,6 +22,9 @@ namespace Slack.NetStandard.WebApi
 
         Task<WebApiResponse> Kick(string channel, string user);
 
+        /// <summary>Sets the read cursor of a conversation to the message with the given timestamp (conversations.mark).</summary>
+        Task<WebApiResponse> Mark(string channel, string ts);
+
         Task<WebApiResponse> Leave(string channel);
 
         Task<ChannelListResponse> List(ConversationListRequest request);
