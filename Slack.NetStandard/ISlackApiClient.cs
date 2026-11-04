@@ -61,6 +61,9 @@ namespace Slack.NetStandard
         IEntityApi Entity { get; }
         IBlocksApi Blocks { get; }
         ISlackbotApi Slackbot { get; }
+        IOAuthApi OAuth { get; }
+        IOpenIdConnectApi OpenIdConnect { get; }
+        IToolingApi Tooling { get; }
 
         Task<WebApiResponse> Test(object data);
     }

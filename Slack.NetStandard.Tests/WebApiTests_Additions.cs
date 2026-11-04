@@ -612,5 +612,136 @@ namespace Slack.NetStandard.Tests
                 jo => Assert.Equal("scott@example.com", jo.Value<string>("email")));
             Assert.True(response.IsDiscoverable);
         }
+
+        // ---- OAuth, OpenID Connect and tooling
+
+        [Fact]
+        public async Task OAuth_V2_UserAccess()
+        {
+            var response = await Utility.AssertEncodedWebApi(c => c.OAuth.V2.UserAccess(new Slack.NetStandard.WebApi.OAuth.OAuthTokenRequest
+            {
+                Code = "abc",
+                CodeVerifier = "verifier",
+                GrantType = Slack.NetStandard.WebApi.OAuth.OAuthGrantType.AuthorizationCode
+            }), "oauth.v2.user.access", "Web/OAuthUserAccess.json", nvc =>
+            {
+                Assert.Equal("abc", nvc["code"]);
+                Assert.Equal("verifier", nvc["code_verifier"]);
+                Assert.Equal("authorization_code", nvc["grant_type"]);
+                Assert.Null(nvc["client_secret"]);
+            });
+            Assert.Equal("user", response.TokenType);
+            Assert.StartsWith("eyJ", response.IdToken);
+            Assert.Equal("openid,email,profile", response.AuthedUser.Scope);
+        }
+
+        [Fact]
+        public async Task OAuth_V2_Access_RefreshToken()
+        {
+            var response = await Utility.AssertEncodedWebApi(c => c.OAuth.V2.Access(new Slack.NetStandard.WebApi.OAuth.OAuthTokenRequest
+            {
+                ClientId = "123.456",
+                ClientSecret = "secret",
+                GrantType = Slack.NetStandard.WebApi.OAuth.OAuthGrantType.RefreshToken,
+                RefreshToken = "xoxe-1-abc"
+            }), "oauth.v2.access", "AccessTokenInformation.json", nvc =>
+            {
+                Assert.Equal("123.456", nvc["client_id"]);
+                Assert.Equal("refresh_token", nvc["grant_type"]);
+                Assert.Equal("xoxe-1-abc", nvc["refresh_token"]);
+            });
+            Assert.True(response.OK);
+        }
+
+        [Fact]
+        public void OAuth_SignInWithSlack_Response()
+        {
+            var info = Newtonsoft.Json.JsonConvert.DeserializeObject<Slack.NetStandard.Auth.AccessTokenInformation>(
+                "{\"ok\":true,\"app_id\":\"A1\",\"authed_user\":{\"id\":\"U1\",\"scope\":\"identity.basic\",\"access_token\":\"xoxp-1\",\"token_type\":\"user\"},\"team\":{\"id\":\"T1\"},\"enterprise\":null,\"is_enterprise_install\":false}");
+            Assert.Null(info.Enterprise);
+            Assert.False(info.IsEnterpriseInstall);
+            Assert.Equal("user", info.AuthedUser.TokenType);
+            Assert.Null(info.OtherFields);
+        }
+
+        [Fact]
+        public async Task OAuth_V2_Exchange()
+        {
+            await Utility.AssertEncodedWebApi(c => c.OAuth.V2.Exchange(new Slack.NetStandard.WebApi.OAuth.OAuthExchangeRequest
+            {
+                ClientId = "123.456",
+                ClientSecret = "secret",
+                Token = "xoxp-12345"
+            }), "oauth.v2.exchange", "AccessTokenInformation.json", nvc =>
+            {
+                Assert.Equal("123.456", nvc["client_id"]);
+                Assert.Equal("secret", nvc["client_secret"]);
+                Assert.Equal("xoxp-12345", nvc["token"]);
+            });
+        }
+
+        [Fact]
+        public async Task OAuth_V2_ShortTokenRotation()
+        {
+            var begin = await Utility.AssertEncodedWebApi(c => c.OAuth.V2.BeginShortTokenRotation(new Slack.NetStandard.WebApi.OAuth.BeginShortTokenRotationRequest
+            {
+                ClientId = "123.456",
+                ClientSecret = "secret",
+                Token = "xoxp-old"
+            }), "oauth.v2.beginShortTokenRotation", "Web/OAuthBeginShortTokenRotation.json", nvc => Assert.Equal("xoxp-old", nvc["token"]));
+            Assert.StartsWith("xoxp-", begin.NewToken);
+
+            var complete = await Utility.AssertEncodedWebApi(c => c.OAuth.V2.CompleteShortTokenRotation(new Slack.NetStandard.WebApi.OAuth.CompleteShortTokenRotationRequest
+            {
+                ClientId = "123.456",
+                ClientSecret = "secret",
+                Token = "xoxp-old",
+                NewToken = begin.NewToken
+            }), "oauth.v2.completeShortTokenRotation", "Web/OAuthCompleteShortTokenRotation.json", nvc =>
+            {
+                Assert.Equal("xoxp-old", nvc["token"]);
+                Assert.Equal(begin.NewToken, nvc["new_token"]);
+            });
+            Assert.Equal(begin.NewToken, complete.Token);
+        }
+
+        [Fact]
+        public async Task OpenIdConnect_Token()
+        {
+            var response = await Utility.AssertEncodedWebApi(c => c.OpenIdConnect.Token(new Slack.NetStandard.WebApi.OAuth.OAuthTokenRequest
+            {
+                ClientId = "123.456",
+                ClientSecret = "secret",
+                Code = "code",
+                RedirectUri = "http://example.com",
+                GrantType = "authorization_code"
+            }), "openid.connect.token", "Web/OpenIdConnectToken.json", nvc =>
+            {
+                Assert.Equal("code", nvc["code"]);
+                Assert.Equal("http://example.com", nvc["redirect_uri"]);
+            });
+            Assert.Equal("Bearer", response.TokenType);
+        }
+
+        [Fact]
+        public async Task OpenIdConnect_UserInfo()
+        {
+            var response = await Utility.AssertEncodedWebApi(c => c.OpenIdConnect.UserInfo(), "openid.connect.userInfo", "Web/OpenIdConnectUserInfo.json", nvc => { });
+            Assert.Equal("U0R7JM", response.Subject);
+            Assert.Equal("U0R7JM", response.UserId);
+            Assert.Equal("T0R7GR", response.TeamId);
+            Assert.Equal("kraneflannel", response.TeamDomain);
+            Assert.True(response.EmailVerified);
+            Assert.True(response.TeamImageDefault);
+        }
+
+        [Fact]
+        public async Task Tooling_Tokens_Rotate()
+        {
+            var response = await Utility.AssertEncodedWebApi(c => c.Tooling.Tokens.Rotate("xoxe-1-abcdefg"), "tooling.tokens.rotate", "Web/ToolingTokensRotate.json",
+                nvc => Assert.Equal("xoxe-1-abcdefg", nvc["refresh_token"]));
+            Assert.Equal("xoxe-1-example", response.RefreshToken);
+            Assert.Equal(1633138860, response.ExpiresAt);
+        }
     }
 }

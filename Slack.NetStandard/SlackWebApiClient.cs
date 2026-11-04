@@ -99,6 +99,15 @@ namespace Slack.NetStandard
         private ISlackListsApi _slackLists;
         public ISlackListsApi SlackLists => _slackLists ??= new SlackListsApi(this);
 
+        private IOAuthApi _oauth;
+        public IOAuthApi OAuth => _oauth ??= new OAuthApi(this);
+
+        private IOpenIdConnectApi _openIdConnect;
+        public IOpenIdConnectApi OpenIdConnect => _openIdConnect ??= new OpenIdConnectApi(this);
+
+        private IToolingApi _tooling;
+        public IToolingApi Tooling => _tooling ??= new ToolingApi(this);
+
         private ISlackbotApi _slackbot;
         public ISlackbotApi Slackbot => _slackbot ??= new SlackbotApi(this);
 

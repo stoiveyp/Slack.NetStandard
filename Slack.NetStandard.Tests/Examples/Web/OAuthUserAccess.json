@@ -1,0 +1,13 @@
+{
+  "ok": true,
+  "access_token": "xoxp-123456789",
+  "token_type": "user",
+  "id_token": "eyJhbGciOiJSUzI1Ni",
+  "authed_user": {
+    "id": "U12345",
+    "scope": "openid,email,profile"
+  },
+  "team": {
+    "id": "T012345"
+  }
+}
