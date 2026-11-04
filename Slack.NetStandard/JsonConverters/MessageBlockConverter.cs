@@ -67,6 +67,7 @@ namespace Slack.NetStandard.JsonConverters
             {nameof(Carousel).ToLower(), typeof(Carousel)},
             {nameof(Container).ToLower(), typeof(Container)},
             {Condition.MessageBlockType, typeof(Condition) },
+            {FallbackCanary.MessageBlockType, typeof(FallbackCanary) },
             {Layout.MessageBlockType, typeof(Layout) },
             {DataTable.MessageBlockType, typeof(DataTable) },
             {DataVisualization.MessageBlockType, typeof(DataVisualization) }

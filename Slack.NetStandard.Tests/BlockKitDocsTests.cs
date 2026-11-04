@@ -87,6 +87,29 @@ namespace Slack.NetStandard.Tests
         }
 
         [Fact]
+        public void BuilderPlan()
+        {
+            var plan = Utility.AssertSubType<IMessageBlock, Plan>("BlockKit/Builder_Plan.json", "type");
+            Assert.Equal("plan_1", plan.PlanId);
+        }
+
+        [Fact]
+        public void BuilderContainerImage()
+        {
+            var container = Utility.AssertSubType<IMessageBlock, Container>("BlockKit/Builder_ContainerImage.json");
+            var image = Assert.IsType<Slack.NetStandard.Messages.Blocks.Image>(container.ChildBlocks[0]);
+            Assert.Equal(400, image.ImageWidth);
+            Assert.Equal("A sample landscape image", image.Fallback);
+        }
+
+        [Fact]
+        public void BuilderFallbackCanary()
+        {
+            var canary = Utility.AssertSubType<IMessageBlock, FallbackCanary>("BlockKit/Builder_FallbackCanary.json");
+            Assert.Equal(3, canary.Fallback.Count);
+        }
+
+        [Fact]
         public void AlertSuccess()
         {
             var alert = Utility.AssertSubType<IMessageBlock, Alert>("BlockKit/Alert_Success.json");
