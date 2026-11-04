@@ -111,6 +111,32 @@ if(entities.First() is UserMention mention)
 }
 ```
 
+## Experimental blocks and properties
+
+Some blocks and properties are accepted by Slack and produced by Block Kit Builder, but are missing from the public
+[Block Kit reference](https://docs.slack.dev/reference/block-kit). They are available in this library but marked with
+`[Experimental("SLACKEXP001")]`: using them raises the compiler diagnostic `SLACKEXP001` (C# 12 or later compilers),
+because Slack may document them differently or change them.
+
+| Item | Type |
+| --- | --- |
+| `condition` | `Condition`, `ConditionCase`, `ConditionRule`, `ConditionClients` |
+| `fallback_canary` | `FallbackCanary` |
+| `plan_id` on `plan` | `Plan.PlanId` |
+| `image_width`, `image_height`, `image_bytes`, `fallback` on `image` | `Image.ImageWidth`, `ImageHeight`, `ImageBytes`, `Fallback` |
+
+To use them knowingly, suppress the diagnostic:
+
+```csharp
+#pragma warning disable SLACKEXP001
+var block = new FallbackCanary(new Header("Fallback title"));
+#pragma warning restore SLACKEXP001
+```
+
+or in the project file: `<NoWarn>$(NoWarn);SLACKEXP001</NoWarn>`.
+
+Note that Block Kit validates blocks per surface: `alert` is only accepted in modals and `fallback_canary` is rejected in App home.
+
 ## Socket Mode - getting to your payload
 ```csharp
 if(msg.Contains("envelope_id")) //If there's no envelope ID it's a Hello or Disconnect object

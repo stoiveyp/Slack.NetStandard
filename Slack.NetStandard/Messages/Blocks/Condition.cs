@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using System.Collections.Generic;
 using System.Linq;
 using Newtonsoft.Json;
@@ -8,6 +9,7 @@ namespace Slack.NetStandard.Messages.Blocks
     /// Renders different blocks depending on conditions (e.g. the client used to view the message).
     /// Not documented in the Block Kit reference but available in Block Kit Builder.
     /// </summary>
+    [Experimental(ExperimentalFeatures.DiagnosticId)]
     public class Condition : IMessageBlock
     {
         public const string MessageBlockType = "condition";
@@ -36,6 +38,7 @@ namespace Slack.NetStandard.Messages.Blocks
         public bool ShouldSerializeDefault() => Default?.Any() ?? false;
     }
 
+    [Experimental(ExperimentalFeatures.DiagnosticId)]
     public class ConditionCase
     {
         public ConditionCase() { }
@@ -57,6 +60,7 @@ namespace Slack.NetStandard.Messages.Blocks
         public bool ShouldSerializeBlocks() => true;
     }
 
+    [Experimental(ExperimentalFeatures.DiagnosticId)]
     public class ConditionRule
     {
         public const string ClientType = "client";
@@ -87,6 +91,7 @@ namespace Slack.NetStandard.Messages.Blocks
         public string Value { get; set; }
     }
 
+    [Experimental(ExperimentalFeatures.DiagnosticId)]
     public static class ConditionClients
     {
         public const string Desktop = "desktop";
