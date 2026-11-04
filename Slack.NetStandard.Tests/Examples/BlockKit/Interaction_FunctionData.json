@@ -1,0 +1,19 @@
+{
+  "type": "block_actions",
+  "team": { "id": "T0123ABC", "domain": "example" },
+  "user": { "id": "U0123ABC", "name": "alice", "team_id": "T0123ABC" },
+  "api_app_id": "A0123ABC",
+  "bot_access_token": "xwfp-000000-redacted",
+  "function_data": {
+    "execution_id": "Fx0123ABC",
+    "function": { "callback_id": "my_function" },
+    "inputs": { "message": "hello" }
+  },
+  "interactivity": {
+    "interactivity_pointer": "1234.5678.abcdef",
+    "interactor": { "id": "U0123ABC", "secret": "xyz" }
+  },
+  "actions": [
+    { "type": "button", "block_id": "b1", "action_id": "a1", "action_ts": "1700000000.000100" }
+  ]
+}

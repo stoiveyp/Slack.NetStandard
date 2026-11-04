@@ -1,6 +1,7 @@
 using Slack.NetStandard.Messages.Blocks;
 using Slack.NetStandard.Messages.Elements;
 using Slack.NetStandard.Messages.Elements.RichText;
+using Newtonsoft.Json.Linq;
 using Xunit;
 
 namespace Slack.NetStandard.Tests
@@ -127,6 +128,16 @@ namespace Slack.NetStandard.Tests
             Assert.Equal(ConditionClients.Ios, rule.Value);
             Assert.IsType<Section>(condition.Cases[2].Blocks[0]);
             Assert.IsType<Section>(Assert.Single(condition.Default));
+        }
+
+        [Fact]
+        public void InteractionFunctionData()
+        {
+            var payload = Utility.AssertSubType<Slack.NetStandard.Interaction.InteractionPayload, Slack.NetStandard.Interaction.BlockActionsPayload>("BlockKit/Interaction_FunctionData.json");
+            Assert.Equal("xwfp-000000-redacted", payload.BotAccessToken);
+            Assert.Equal("Fx0123ABC", payload.FunctionData.Value<string>("execution_id"));
+            Assert.Equal("1234.5678.abcdef", payload.Interactivity.Value<string>("interactivity_pointer"));
+            Assert.Null(payload.OtherFields);
         }
     }
 }
