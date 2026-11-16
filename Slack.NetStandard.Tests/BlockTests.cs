@@ -231,6 +231,16 @@ namespace Slack.NetStandard.Tests
         }
 
         [Fact]
+        public void TableWithNullCell()
+        {
+            const string json = "{\"type\":\"table\",\"rows\":[[{\"type\":\"raw_text\",\"text\":\"A\"},null,{\"type\":\"raw_text\",\"text\":\"C\"}]]}";
+            var table = new Newtonsoft.Json.JsonSerializer().Deserialize<IMessageBlock>(new Newtonsoft.Json.JsonTextReader(new System.IO.StringReader(json))) as Table;
+            Assert.NotNull(table);
+            Assert.Equal(3, table.Rows[0].Cells.Count);
+            Assert.Equal("C", ((RawTextCell)table.Rows[0].Cells[2]).Text);
+        }
+
+        [Fact]
         public void TaskCard()
         {
             Utility.AssertSubType<IMessageBlock, TaskCard>("Blocks_TaskCard.json");

@@ -13,6 +13,15 @@ namespace Slack.NetStandard.JsonConverters
             reader.Read();
             while(reader.TokenType != JsonToken.EndArray)
             {
+                if (reader.TokenType == JsonToken.Null)
+                {
+                    // Slack renvoie parfois une cellule null (ex. cellule vide d'un tableau collé) : on garde une
+                    // cellule vide pour conserver l'alignement des colonnes au lieu de faire échouer toute la réponse.
+                    tableRow.Cells.Add(new RawTextCell(string.Empty));
+                    reader.Read();
+                    continue;
+                }
+
                 var jObject = JObject.Load(reader);
                 var type = jObject.Value<string>("type");
                 switch (type)
