@@ -69,6 +69,7 @@ namespace Slack.NetStandard.JsonConverters
             {Condition.MessageBlockType, typeof(Condition) },
             {FallbackCanary.MessageBlockType, typeof(FallbackCanary) },
             {Layout.MessageBlockType, typeof(Layout) },
+            {AuthProvider.MessageBlockType, typeof(AuthProvider) },
             {DataTable.MessageBlockType, typeof(DataTable) },
             {DataVisualization.MessageBlockType, typeof(DataVisualization) }
         };

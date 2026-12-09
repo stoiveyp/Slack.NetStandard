@@ -33,6 +33,10 @@ public class Features
     [JsonProperty("workflow_steps",NullValueHandling = NullValueHandling.Ignore)]
     public IList<WorkflowStepFeature> WorkflowSteps { get; set; } = new List<WorkflowStepFeature>();
 
+    /// <summary>Standardized app authentication.</summary>
+    [JsonProperty("user_connections", NullValueHandling = NullValueHandling.Ignore)]
+    public UserConnectionsFeature UserConnections { get; set; }
+
     [JsonProperty("unfurl_domains", NullValueHandling = NullValueHandling.Ignore)]
     public IList<string> UnfurlDomains { get; set; } = new List<string>();
 

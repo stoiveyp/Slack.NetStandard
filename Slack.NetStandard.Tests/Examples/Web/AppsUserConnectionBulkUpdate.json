@@ -1,0 +1,12 @@
+{
+  "ok": true,
+  "changed_user_ids": [
+    "U01ABCDEF"
+  ],
+  "failures": [
+    {
+      "user_id": "U09ZZZZZZ",
+      "error": "user_not_found"
+    }
+  ]
+}

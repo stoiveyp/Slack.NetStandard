@@ -611,6 +611,13 @@ namespace Slack.NetStandard.Tests
         }
 
         [Fact]
+        public void EventUserConnectionStatusRequested()
+        {
+            var evt = Utility.AssertSubType<CallbackEvent, UserConnectionStatusRequested>("Events/UserConnectionStatusRequested.json");
+            Assert.Equal("U123ABC456", evt.User);
+        }
+
+        [Fact]
         public void EventUserGuestStatusChanged()
         {
             Utility.AssertSubType<CallbackEvent, UserGuestStatusChanged>("Events/UserGuestStatusChanged.json", "cache_ts"); // the reference documents cache_ts as a number here, as a string for other user events

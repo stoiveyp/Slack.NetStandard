@@ -32,6 +32,12 @@ namespace Slack.NetStandard.WebApi
         /// <summary>Sets the connection status of a user to the app: "connected" or "disconnected".</summary>
         Task<WebApiResponse> UpdateUserConnection(string userId, string status);
 
+        /// <summary>Opens or updates Slack's standardized authentication modal (apps.user.connection.requestAuth).</summary>
+        Task<WebApiResponse> RequestUserConnectionAuth(RequestUserConnectionAuthRequest request);
+
+        /// <summary>Sets the connection status of up to 1000 users (apps.user.connection.bulkUpdate).</summary>
+        Task<BulkUpdateUserConnectionsResponse> BulkUpdateUserConnections(BulkUpdateUserConnectionsRequest request);
+
         Task<WebApiResponse> DeleteExternalAuth(string appId = null, string externalTokenId = null, string providerKey = null);
     }
 }

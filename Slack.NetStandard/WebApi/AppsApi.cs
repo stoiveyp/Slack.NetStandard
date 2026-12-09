@@ -43,6 +43,16 @@ namespace Slack.NetStandard.WebApi
                 new Newtonsoft.Json.Linq.JProperty("user_id", userId), new Newtonsoft.Json.Linq.JProperty("status", status)));
         }
 
+        public Task<WebApiResponse> RequestUserConnectionAuth(RequestUserConnectionAuthRequest request)
+        {
+            return _client.MakeJsonCall<RequestUserConnectionAuthRequest, WebApiResponse>("apps.user.connection.requestAuth", request);
+        }
+
+        public Task<BulkUpdateUserConnectionsResponse> BulkUpdateUserConnections(BulkUpdateUserConnectionsRequest request)
+        {
+            return _client.MakeJsonCall<BulkUpdateUserConnectionsRequest, BulkUpdateUserConnectionsResponse>("apps.user.connection.bulkUpdate", request);
+        }
+
         public Task<WebApiResponse> Uninstall(string clientId, string clientSecret)
         {
             return _client.MakeUrlEncodedCall("apps.uninstall", new Dictionary<string, string>

@@ -43,6 +43,7 @@ namespace Slack.NetStandard.JsonConverters
                 EntityCommentsRequested.EventType => new EntityCommentsRequested(),
                 SharedChannelInviteRequested.EventType => new SharedChannelInviteRequested(),
                 UserConnection.EventType => new UserConnection(),
+                UserConnectionStatusRequested.EventType => new UserConnectionStatusRequested(),
                 UserGuestStatusChanged.EventType => new UserGuestStatusChanged(),
                 AppHomeOpened.EventType => new AppHomeOpened(),
                 AppMention.EventType => new AppMention(),
