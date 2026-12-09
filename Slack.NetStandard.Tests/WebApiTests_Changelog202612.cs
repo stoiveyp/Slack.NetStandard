@@ -3,6 +3,7 @@ using System.Linq;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using Slack.NetStandard.Messages.Blocks;
+using Slack.NetStandard.WebApi.Agents;
 using Slack.NetStandard.WebApi.Apps;
 using Slack.NetStandard.WebApi.Apps.Manifest;
 using Slack.NetStandard.WebApi.Bookmarks;
@@ -254,6 +255,93 @@ namespace Slack.NetStandard.Tests
                 jo => Assert.Equal("F0789IJKL", jo.Value<string>("skill_set_id")));
             await Utility.AssertWebApi(c => c.Slackbot.SkillSets.Library.Remove("F0789IJKL"), "slackbot.skillSets.library.remove",
                 jo => Assert.Equal("F0789IJKL", jo.Value<string>("skill_set_id")));
+        }
+
+        [Fact]
+        public async Task Agents_SetView_PullRequest()
+        {
+            var response = await Utility.AssertWebApi(c => c.Agents.Conversations.SetView(new AgentSetViewRequest
+            {
+                ChannelId = "C9876543210",
+                Type = AgentViewType.PullRequest,
+                ViewKey = "borant/billing#42",
+                Name = "Migrate billing cron",
+                PrUrl = "https://github.com/borant/billing/pull/42/files"
+            }), "agents.conversations.setView", jo =>
+            {
+                Assert.Equal("pull_request", jo.Value<string>("type"));
+                Assert.Equal("https://github.com/borant/billing/pull/42/files", jo.Value<string>("pr_url"));
+                Assert.Null(jo["content"]);
+                Assert.Null(jo["blocks"]);
+            }, new AgentSetViewResponse { OK = true, Warning = "github_not_connected", PrUrl = "https://github.com/borant/billing/pull/42" });
+            Assert.Equal("github_not_connected", response.Warning);
+        }
+
+        [Fact]
+        public async Task Agents_SetView_List_And_HtmlFile()
+        {
+            await Utility.AssertWebApi(c => c.Agents.Conversations.SetView(new AgentSetViewRequest
+            {
+                ChannelId = "C9876543210",
+                Type = AgentViewType.List,
+                ListId = "F0123456792"
+            }), "agents.conversations.setView", jo =>
+            {
+                Assert.Equal("list", jo.Value<string>("type"));
+                Assert.Equal("F0123456792", jo.Value<string>("list_id"));
+            }, new AgentSetViewResponse());
+
+            await Utility.AssertWebApi(c => c.Agents.Conversations.SetView(new AgentSetViewRequest
+            {
+                ChannelId = "C9876543210",
+                ViewKey = "reports/coverage.html",
+                FileId = "F0123456789"
+            }), "agents.conversations.setView", jo =>
+            {
+                Assert.Equal("F0123456789", jo.Value<string>("file_id"));
+                Assert.Null(jo["type"]);
+            }, new AgentSetViewResponse());
+        }
+
+        [Fact]
+        public async Task Agents_SetProperties_PrStatus()
+        {
+            await Utility.AssertWebApi(c => c.Agents.Conversations.SetProperties(new AgentSetPropertiesRequest
+            {
+                ChannelId = "C9876543210",
+                CodeChannel = new AgentCodeChannelProperties { PrStatus = AgentPrStatus.Draft }
+            }), "agents.conversations.setProperties", jo =>
+            {
+                var codeChannel = jo.Value<JObject>("code_channel");
+                Assert.Equal("draft", codeChannel.Value<string>("pr_status"));
+                Assert.Null(codeChannel["context_bar_items"]);
+            }, new AgentChannelResponse());
+        }
+
+        [Fact]
+        public async Task Agents_SetProperties_ClearPrStatus_SendsEmptyString()
+        {
+            await Utility.AssertWebApi(c => c.Agents.Conversations.SetProperties(new AgentSetPropertiesRequest
+            {
+                ChannelId = "C9876543210",
+                CodeChannel = new AgentCodeChannelProperties { PrStatus = AgentPrStatus.None }
+            }), "agents.conversations.setProperties",
+                jo => Assert.Equal("", jo["code_channel"].Value<string>("pr_status")), new AgentChannelResponse());
+        }
+
+        [Fact]
+        public async Task Agents_ListViews_SessionViews()
+        {
+            var response = await Utility.AssertWebApi(c => c.Agents.Conversations.ListViews("C9876543210"), "agents.conversations.listViews",
+                "Web/AgentsListSessionViews.json", jo => Assert.Equal("C9876543210", jo.Value<string>("channel_id")));
+            Assert.Single(response.Views);
+            Assert.Equal(5, response.SessionViews.Count);
+            Assert.Equal("code", response.SessionViews[1].ViewId);
+            Assert.Null(response.SessionViews[1].OwnerBotUserId);
+            var pr = response.SessionViews[4];
+            Assert.Equal(AgentViewType.PullRequest, pr.Type);
+            Assert.Equal("https://github.com/borant/billing/pull/42", pr.PrUrl);
+            Assert.Null(pr.FileId);
         }
     }
 }

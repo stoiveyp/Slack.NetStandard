@@ -217,6 +217,13 @@ namespace Slack.NetStandard.WebApi.Agents
 
         public bool ShouldSerializeContextBarItems() => ContextBarItems?.Count > 0;
 
+        /// <summary>
+        /// Rollup PR status of the channel, see <see cref="AgentPrStatus"/>. An empty string clears it.
+        /// Any other value (including a different case) returns invalid_pr_status and nothing is saved.
+        /// </summary>
+        [JsonProperty("pr_status", NullValueHandling = NullValueHandling.Ignore)]
+        public string PrStatus { get; set; }
+
         [JsonExtensionData]
         public Dictionary<string, JToken> OtherFields { get; set; }
     }
@@ -246,31 +253,67 @@ namespace Slack.NetStandard.WebApi.Agents
         public string ChannelId { get; set; }
     }
 
+    /// <summary>Values of code_channel.pr_status.</summary>
+    public static class AgentPrStatus
+    {
+        public const string Open = "open";
+        public const string Draft = "draft";
+        public const string Merged = "merged";
+        public const string Closed = "closed";
+        public const string Blocked = "blocked";
+        /// <summary>Clears the status.</summary>
+        public const string None = "";
+    }
+
     public static class AgentViewType
     {
         public const string Html = "html";
         public const string Diff = "diff";
         public const string BlockKit = "block_kit";
         public const string Canvas = "canvas";
+        public const string List = "list";
+        public const string PullRequest = "pull_request";
     }
 
-    /// <summary>Creates or updates a view of a code channel (5 views at most, 1 of them a diff).</summary>
+    /// <summary>
+    /// Creates or updates a view of a code channel: up to 10 pull_request views plus 10 views of other types.
+    /// The Code tab diff (view_id "code") and pull_request views don't take one of the channel's 15 tabs.
+    /// </summary>
     public class AgentSetViewRequest
     {
         [JsonProperty("channel_id")]
         public string ChannelId { get; set; }
 
-        /// <see cref="AgentViewType"/>. Defaults to html. html and diff need <see cref="Content"/>, block_kit needs <see cref="Blocks"/>, canvas needs <see cref="CanvasId"/>.
+        /// <see cref="AgentViewType"/>. Defaults to html. html needs <see cref="Content"/> or <see cref="FileId"/>, diff needs <see cref="Content"/>,
+        /// block_kit needs <see cref="Blocks"/>, canvas needs <see cref="CanvasId"/>, list needs <see cref="ListId"/>, pull_request needs <see cref="PrUrl"/>.
         [JsonProperty("type", NullValueHandling = NullValueHandling.Ignore)]
         public string Type { get; set; }
 
-        /// <summary>Stable id used as the upsert key. Required for html, block_kit and canvas; ignored for diff.</summary>
+        /// <summary>
+        /// Stable id used as the upsert key, unique within a type. Required for html, block_kit and pull_request; ignored for canvas and list.
+        /// For diff: omit it to fill the built-in Code tab, set it to create a keyed diff with its own tab (the Code tab then stops updating).
+        /// </summary>
         [JsonProperty("view_key", NullValueHandling = NullValueHandling.Ignore)]
         public string ViewKey { get; set; }
 
         /// <summary>Full HTML document (html) or unified diff text (diff), 1,000,000 bytes at most.</summary>
         [JsonProperty("content", NullValueHandling = NullValueHandling.Ignore)]
         public string Content { get; set; }
+
+        /// <summary>
+        /// For html views: HTML file uploaded by the bot, instead of <see cref="Content"/>. Can't be combined with csp.
+        /// The app owns the file and must delete it after removing the view.
+        /// </summary>
+        [JsonProperty("file_id", NullValueHandling = NullValueHandling.Ignore)]
+        public string FileId { get; set; }
+
+        /// <summary>For list views: a Slack List the agent created or one already shared in the channel.</summary>
+        [JsonProperty("list_id", NullValueHandling = NullValueHandling.Ignore)]
+        public string ListId { get; set; }
+
+        /// <summary>For pull_request views: https URL of a pull request on github.com.</summary>
+        [JsonProperty("pr_url", NullValueHandling = NullValueHandling.Ignore)]
+        public string PrUrl { get; set; }
 
         [JsonProperty("blocks")]
         public IList<IMessageBlock> Blocks { get; set; } = new List<IMessageBlock>();
@@ -280,7 +323,7 @@ namespace Slack.NetStandard.WebApi.Agents
         [JsonProperty("canvas_id", NullValueHandling = NullValueHandling.Ignore)]
         public string CanvasId { get; set; }
 
-        /// <summary>For canvas views: read, write (default) or comment.</summary>
+        /// <summary>For canvas views: read, write (default) or comment. For list views: channel access to the list.</summary>
         [JsonProperty("access_level", NullValueHandling = NullValueHandling.Ignore)]
         public string AccessLevel { get; set; }
 
@@ -334,8 +377,13 @@ namespace Slack.NetStandard.WebApi.Agents
 
         [JsonProperty("type", NullValueHandling = NullValueHandling.Ignore)]
         public string Type { get; set; }
+
+        /// <summary>For pull_request views: the stored, canonical URL.</summary>
+        [JsonProperty("pr_url", NullValueHandling = NullValueHandling.Ignore)]
+        public string PrUrl { get; set; }
     }
 
+    /// <summary>Entry of the legacy views list of agents.conversations.listViews (html views only).</summary>
     public class AgentViewSummary
     {
         [JsonProperty("view_id", NullValueHandling = NullValueHandling.Ignore)]
@@ -357,15 +405,61 @@ namespace Slack.NetStandard.WebApi.Agents
         public long? DateAdded { get; set; }
     }
 
+    /// <summary>Entry of session_views: every view of every type, in creation order.</summary>
+    public class AgentSessionView
+    {
+        /// <summary>"code" for the Code tab diff.</summary>
+        [JsonProperty("view_id", NullValueHandling = NullValueHandling.Ignore)]
+        public string ViewId { get; set; }
+
+        /// <see cref="AgentViewType"/>
+        [JsonProperty("type", NullValueHandling = NullValueHandling.Ignore)]
+        public string Type { get; set; }
+
+        /// <summary>Absent for the Code tab diff, canvas and list views.</summary>
+        [JsonProperty("view_key", NullValueHandling = NullValueHandling.Ignore)]
+        public string ViewKey { get; set; }
+
+        [JsonProperty("name", NullValueHandling = NullValueHandling.Ignore)]
+        public string Name { get; set; }
+
+        /// <summary>Backing file, canvas or list. Absent for pull_request views.</summary>
+        [JsonProperty("file_id", NullValueHandling = NullValueHandling.Ignore)]
+        public string FileId { get; set; }
+
+        [JsonProperty("pr_url", NullValueHandling = NullValueHandling.Ignore)]
+        public string PrUrl { get; set; }
+
+        /// <summary>The only bot that can update or remove the view; absent when any agent bot of the channel can.</summary>
+        [JsonProperty("owner_bot_user_id", NullValueHandling = NullValueHandling.Ignore)]
+        public string OwnerBotUserId { get; set; }
+
+        [JsonProperty("content_version", NullValueHandling = NullValueHandling.Ignore)]
+        public int? ContentVersion { get; set; }
+
+        [JsonProperty("date_added", NullValueHandling = NullValueHandling.Ignore)]
+        public long? DateAdded { get; set; }
+    }
+
     public class AgentListViewsResponse : WebApiResponse
     {
+        /// <summary>Legacy list holding only html views. Read <see cref="SessionViews"/> instead.</summary>
         [JsonProperty("views")]
         public IList<AgentViewSummary> Views { get; set; } = new List<AgentViewSummary>();
 
         public bool ShouldSerializeViews() => true;
+
+        /// <summary>Every view of every type, in creation order.</summary>
+        [JsonProperty("session_views")]
+        public IList<AgentSessionView> SessionViews { get; set; } = new List<AgentSessionView>();
+
+        public bool ShouldSerializeSessionViews() => SessionViews?.Count > 0;
     }
 
-    /// <summary>Provide exactly one of <see cref="ViewKey"/> or <see cref="ViewId"/>.</summary>
+    /// <summary>
+    /// Provide exactly one of <see cref="ViewKey"/> (for canvas or list views, the canvas or list id) or <see cref="ViewId"/>.
+    /// A view_key shared by several views returns ambiguous_view_key: use the view_id.
+    /// </summary>
     public class AgentRemoveViewRequest
     {
         [JsonProperty("channel_id")]
