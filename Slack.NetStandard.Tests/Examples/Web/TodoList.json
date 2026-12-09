@@ -1,0 +1,26 @@
+{
+    "ok": true,
+    "todos": [
+        {
+            "id": "bWVzc2FnZTpDMDEyMzQ1Njc4OToxNzUyODk5OTk5LjAwMDEwMDo",
+            "title": "Review the gizmo launch doc",
+            "status": "pending",
+            "date_created": 1752900000,
+            "date_due": 1753056000,
+            "source_type": "message",
+            "channel_id": "C0123456789",
+            "message_ts": "1752899999.000100",
+            "permalink": "https://example.slack.com/archives/C0123456789/p1752899999000100"
+        },
+        {
+            "id": "bWFudWFsOlRkMDlBQkNERUY",
+            "title": "Book travel for the offsite",
+            "status": "pending",
+            "date_created": 1752812400,
+            "source_type": "manual"
+        }
+    ],
+    "response_metadata": {
+        "next_cursor": ""
+    }
+}

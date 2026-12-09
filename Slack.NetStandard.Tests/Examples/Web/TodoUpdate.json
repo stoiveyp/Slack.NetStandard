@@ -1,0 +1,15 @@
+{
+    "ok": true,
+    "todo": {
+        "id": "bWVzc2FnZTpDMDEyMzQ1Njc4OToxNzUyODk5OTk5LjAwMDEwMDo",
+        "title": "Review the gizmo launch doc",
+        "status": "completed",
+        "date_created": 1752900000,
+        "date_due": 1753056000,
+        "date_completed": 1753060000,
+        "source_type": "message",
+        "channel_id": "C0123456789",
+        "message_ts": "1752899999.000100",
+        "permalink": "https://example.slack.com/archives/C0123456789/p1752899999000100"
+    }
+}
