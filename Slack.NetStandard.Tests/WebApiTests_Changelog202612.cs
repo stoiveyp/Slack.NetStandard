@@ -6,6 +6,7 @@ using Slack.NetStandard.Messages.Blocks;
 using Slack.NetStandard.WebApi.Apps;
 using Slack.NetStandard.WebApi.Apps.Manifest;
 using Slack.NetStandard.WebApi.Bookmarks;
+using Slack.NetStandard.WebApi.Slackbot;
 using Slack.NetStandard.WebApi.Todos;
 using Xunit;
 
@@ -172,6 +173,87 @@ namespace Slack.NetStandard.Tests
             Assert.True(features.UserConnections.IsEnabled);
             Assert.Equal("example.com", features.UserConnections.AuthHosts.Single());
             Assert.Null(features.OtherFields);
+        }
+
+        [Fact]
+        public async Task Slackbot_SkillSets_Create()
+        {
+            var response = await Utility.AssertWebApi(c => c.Slackbot.SkillSets.Create(new SlackbotSkillSetCreateRequest { DisplayName = "Sales toolkit" }),
+                "slackbot.skillSets.create", "Web/SlackbotSkillSetCreate.json", jo =>
+                {
+                    Assert.Equal("Sales toolkit", jo.Value<string>("display_name"));
+                    Assert.Null(jo["description"]);
+                });
+            Assert.True(response.SkillSet.IsInLibrary);
+        }
+
+        [Fact]
+        public async Task Slackbot_SkillSets_Update_ClearDescription()
+        {
+            await Utility.AssertWebApi(c => c.Slackbot.SkillSets.Update(new SlackbotSkillSetUpdateRequest { SkillSetId = "F0789IJKL", Description = "" }),
+                "slackbot.skillSets.update", jo =>
+                {
+                    Assert.Equal("F0789IJKL", jo.Value<string>("skill_set_id"));
+                    Assert.Equal("", jo.Value<string>("description"));
+                    Assert.Null(jo["display_name"]);
+                }, new SlackbotSkillSetResponse());
+        }
+
+        [Fact]
+        public async Task Slackbot_SkillSets_Delete()
+        {
+            await Utility.AssertWebApi(c => c.Slackbot.SkillSets.Delete("F0789IJKL"), "slackbot.skillSets.delete", jo =>
+            {
+                Assert.Single(jo.Children());
+                Assert.Equal("F0789IJKL", jo.Value<string>("skill_set_id"));
+            });
+        }
+
+        [Fact]
+        public async Task Slackbot_SkillSets_Info()
+        {
+            var response = await Utility.AssertWebApi(c => c.Slackbot.SkillSets.Info("F0789IJKL"), "slackbot.skillSets.info", "Web/SlackbotSkillSetInfo.json",
+                jo => Assert.Equal("F0789IJKL", jo.Value<string>("skill_set_id")));
+            Assert.Equal(2, response.Items.Count);
+            Assert.Equal("Call prep", response.Items[0].Skill.DisplayName);
+            Assert.Null(response.Items[1].Skill);
+        }
+
+        [Fact]
+        public async Task Slackbot_SkillSets_List()
+        {
+            var response = await Utility.AssertWebApi(c => c.Slackbot.SkillSets.List(new SlackbotSkillSetListRequest { Filter = SlackbotSkillSetFilter.Editable }),
+                "slackbot.skillSets.list", "Web/SlackbotSkillSetList.json", jo => Assert.Equal("editable", jo.Value<string>("filter")));
+            Assert.Equal("dGVhbTpDMDYxRkE1UEI=", response.ResponseMetadata.NextCursor);
+        }
+
+        [Fact]
+        public async Task Slackbot_SkillSets_Items_Add_PartialFailure()
+        {
+            var response = await Utility.AssertWebApi(c => c.Slackbot.SkillSets.Items.Add("F0789IJKL", "F0123ABCD", "F0456EFGH"),
+                "slackbot.skillSets.items.add", "Web/SlackbotSkillSetItemsFailed.json", jo =>
+                {
+                    Assert.Equal("F0789IJKL", jo.Value<string>("skill_set_id"));
+                    Assert.Equal(new[] { "F0123ABCD", "F0456EFGH" }, jo.Value<JArray>("skill_ids").Values<string>());
+                });
+            Assert.False(response.OK);
+            Assert.Equal("skill_set_full", response.FailedSkills.Single().Error);
+        }
+
+        [Fact]
+        public async Task Slackbot_SkillSets_Items_Remove()
+        {
+            await Utility.AssertWebApi(c => c.Slackbot.SkillSets.Items.Remove("F0789IJKL", "F0123ABCD"), "slackbot.skillSets.items.remove",
+                jo => Assert.Single(jo.Value<JArray>("skill_ids")), new SlackbotSkillSetItemsResponse());
+        }
+
+        [Fact]
+        public async Task Slackbot_SkillSets_Library()
+        {
+            await Utility.AssertWebApi(c => c.Slackbot.SkillSets.Library.Add("F0789IJKL"), "slackbot.skillSets.library.add",
+                jo => Assert.Equal("F0789IJKL", jo.Value<string>("skill_set_id")));
+            await Utility.AssertWebApi(c => c.Slackbot.SkillSets.Library.Remove("F0789IJKL"), "slackbot.skillSets.library.remove",
+                jo => Assert.Equal("F0789IJKL", jo.Value<string>("skill_set_id")));
         }
     }
 }

@@ -1,0 +1,10 @@
+{
+  "ok": false,
+  "error": "failed_for_some_skills",
+  "failed_skills": [
+    {
+      "skill_id": "F0456EFGH",
+      "error": "skill_set_full"
+    }
+  ]
+}
