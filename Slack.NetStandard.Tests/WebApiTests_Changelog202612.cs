@@ -343,5 +343,13 @@ namespace Slack.NetStandard.Tests
             Assert.Equal("https://github.com/borant/billing/pull/42", pr.PrUrl);
             Assert.Null(pr.FileId);
         }
+
+        [Fact]
+        public void Manifest_AgentTasksEnabled()
+        {
+            var appHome = JsonConvert.DeserializeObject<AppHomeFeature>("{\"messages_tab_enabled\":true,\"agent_tasks_enabled\":false}");
+            Assert.False(appHome.AgentTasksEnabled);
+            Assert.Null(JObject.FromObject(new AppHomeFeature())["agent_tasks_enabled"]);
+        }
     }
 }
