@@ -33,6 +33,11 @@ public class AddBookmarkRequest
     [JsonProperty("link",NullValueHandling = NullValueHandling.Ignore)]
     public string Link { get; set; }
 
+    /// <summary>Id of the folder to add this link to. Must be a <see cref="BookmarkType.LocalFolder"/> bookmark.</summary>
     [JsonProperty("parent_id",NullValueHandling = NullValueHandling.Ignore)]
     public string ParentId { get; set; }
+
+    /// <summary>read or write: permission level set on the bookmarked file.</summary>
+    [JsonProperty("access_level",NullValueHandling = NullValueHandling.Ignore)]
+    public string AccessLevel { get; set; }
 }

@@ -1,5 +1,6 @@
 using System.Threading.Tasks;
 using Newtonsoft.Json.Linq;
+using Slack.NetStandard.WebApi.Bookmarks;
 using Slack.NetStandard.WebApi.Todos;
 using Xunit;
 
@@ -69,6 +70,42 @@ namespace Slack.NetStandard.Tests
         public async Task Todos_List_Defaults()
         {
             await Utility.AssertWebApi(c => c.Todos.List(), "todos.list", "Web/TodoList.json", jo => Assert.Empty(jo.Properties()));
+        }
+
+        [Fact]
+        public async Task Bookmarks_List_IncludeFolders()
+        {
+            var response = await Utility.AssertEncodedWebApi(c => c.Bookmarks.List("C1RQ000", true), "bookmarks.list", "Web/BookmarksListFolders.json", nvc =>
+            {
+                Assert.Equal("C1RQ000", nvc["channel_id"]);
+                Assert.Equal("true", nvc["include_folders"]);
+            });
+            Assert.Equal("Bk123ABC4DEF", response.Bookmarks[0].ParentId);
+            Assert.Equal(BookmarkType.LocalFolder, response.Bookmarks[1].Type);
+            Assert.Null(response.Bookmarks[1].ParentId);
+            Assert.Null(response.Bookmarks[0].OtherFields);
+        }
+
+        [Fact]
+        public async Task Bookmarks_List_WithoutFolders_DoesNotSendFlag()
+        {
+            await Utility.AssertEncodedWebApi(c => c.Bookmarks.List("C1RQ000", false), "bookmarks.list", "Web/BookmarksListFolders.json",
+                nvc => Assert.Null(nvc["include_folders"]));
+        }
+
+        [Fact]
+        public async Task Bookmarks_Add_LinkInFolder()
+        {
+            await Utility.AssertWebApi(c => c.Bookmarks.Add(new AddBookmarkRequest("C1RQ000", "Incident runbook", BookmarkType.Link)
+            {
+                Link = "https://example.com/runbooks/incidents",
+                ParentId = "Bk123ABC4DEF"
+            }), "bookmarks.add", jo =>
+            {
+                Assert.Equal("link", jo.Value<string>("type"));
+                Assert.Equal("Bk123ABC4DEF", jo.Value<string>("parent_id"));
+                Assert.Null(jo["access_level"]);
+            }, new BookmarkResponse());
         }
     }
 }

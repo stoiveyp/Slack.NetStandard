@@ -1,0 +1,37 @@
+{
+  "ok": true,
+  "bookmarks": [
+    {
+      "id": "Bk123ABC4DEG",
+      "parent_id": "Bk123ABC4DEF",
+      "channel_id": "C1RQ000",
+      "title": "Incident runbook",
+      "link": "https://example.com/runbooks/incidents",
+      "icon_url": "https://example.com/favicon.ico",
+      "type": "link",
+      "rank": "U",
+      "date_created": 1644956624,
+      "date_updated": 0,
+      "last_updated_by_user_id": "U0123A1B1C1",
+      "last_updated_by_team_id": "T012AB34CDE",
+      "shortcut_id": "",
+      "app_id": "",
+      "app_action_id": ""
+    },
+    {
+      "id": "Bk123ABC4DEF",
+      "channel_id": "C1RQ000",
+      "title": "Runbooks",
+      "link": "",
+      "type": "local_folder",
+      "rank": "U",
+      "date_created": 1644956055,
+      "date_updated": 0,
+      "last_updated_by_user_id": "U0123A1B1C1",
+      "last_updated_by_team_id": "T012AB34CDE",
+      "shortcut_id": "",
+      "app_id": "",
+      "app_action_id": ""
+    }
+  ]
+}

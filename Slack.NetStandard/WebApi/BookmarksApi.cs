@@ -40,4 +40,15 @@ internal class BookmarksApi : IBookmarksApi
                 {"channel_id",channelId }
             });
     }
+
+    public Task<BookmarkListResponse> List(string channelId, bool includeFolders)
+    {
+        var args = new Dictionary<string, string> { { "channel_id", channelId } };
+        if (includeFolders)
+        {
+            args.Add("include_folders", "true");
+        }
+
+        return _client.MakeUrlEncodedCall<BookmarkListResponse>("bookmarks.list", args);
+    }
 }
