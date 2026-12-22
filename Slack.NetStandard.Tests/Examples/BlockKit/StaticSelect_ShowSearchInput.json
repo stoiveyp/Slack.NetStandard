@@ -1,0 +1,18 @@
+{
+  "type": "static_select",
+  "action_id": "office_select",
+  "show_search_input": true,
+  "placeholder": {
+    "type": "plain_text",
+    "text": "Search for an office"
+  },
+  "options": [
+    {
+      "text": {
+        "type": "plain_text",
+        "text": "Amsterdam"
+      },
+      "value": "ams"
+    }
+  ]
+}

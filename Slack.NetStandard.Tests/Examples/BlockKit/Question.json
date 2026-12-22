@@ -1,0 +1,41 @@
+{
+  "type": "question",
+  "block_id": "deploy_questions",
+  "questions": [
+    {
+      "question": "Which environment should I deploy the web app to?",
+      "header": "Environment",
+      "options": [
+        {
+          "label": "Staging",
+          "description": "Deploy to staging for the QA team to review.",
+          "preview": "slack deploy --env staging"
+        },
+        {
+          "label": "Production",
+          "description": "Deploy to production for all customers.",
+          "preview": "slack deploy --env production"
+        }
+      ]
+    },
+    {
+      "question": "Which checks should I run before deploying?",
+      "header": "Checks",
+      "multi_select": true,
+      "options": [
+        {
+          "label": "Unit tests",
+          "description": "Run the unit test suite."
+        },
+        {
+          "label": "Smoke tests",
+          "description": "Run the smoke tests against the deployed app."
+        },
+        {
+          "label": "Accessibility audit",
+          "description": "Check the changed pages for accessibility issues."
+        }
+      ]
+    }
+  ]
+}
