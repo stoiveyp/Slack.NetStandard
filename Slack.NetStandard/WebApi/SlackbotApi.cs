@@ -18,6 +18,16 @@ namespace Slack.NetStandard.WebApi
 
         private ISlackbotSkillSetsApi _skillSets;
         public ISlackbotSkillSetsApi SkillSets => _skillSets ??= new SlackbotSkillSetsApi(_client);
+
+        public Task<SlackbotFeedbackListResponse> ListFeedback(SlackbotMetricsRequest request)
+        {
+            return _client.MakeUrlEncodedCall<SlackbotFeedbackListResponse>("slackbot.feedback.list", request);
+        }
+
+        public Task<SlackbotTracesListResponse> ListTraces(SlackbotMetricsRequest request)
+        {
+            return _client.MakeUrlEncodedCall<SlackbotTracesListResponse>("slackbot.traces.list", request);
+        }
     }
 
     internal class SlackbotSkillSetsApi : ISlackbotSkillSetsApi

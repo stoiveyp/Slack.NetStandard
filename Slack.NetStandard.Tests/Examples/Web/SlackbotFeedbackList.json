@@ -1,0 +1,31 @@
+{
+  "ok": true,
+  "feedback": [
+    {
+      "rating": "negative",
+      "date_created": 1791221500,
+      "team_id": "T0123ABCD",
+      "user_id": "U0123ABCD",
+      "user_comments": "It used last quarter's numbers.",
+      "unique_id": "aQ3x7Kp2mZ9vB4nL8cR1tY6w",
+      "conversation_id": "1791221475379849",
+      "messages_status": "shared",
+      "messages": [
+        {
+          "role": "user",
+          "text": "What were our Q3 sales numbers?"
+        },
+        {
+          "role": "assistant",
+          "text": "Q3 sales were $4.2M, up 8% from Q2."
+        }
+      ],
+      "feedback_selections": [
+        "inaccurate_information"
+      ]
+    }
+  ],
+  "response_metadata": {
+    "next_cursor": "dGVhbTpDMDYxRkE1UEI="
+  }
+}

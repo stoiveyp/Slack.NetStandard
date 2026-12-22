@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Net.Http;
 using System.Threading.Tasks;
+using Slack.NetStandard.WebApi.Admin;
 
 namespace Slack.NetStandard.WebApi
 {
@@ -25,6 +26,16 @@ namespace Slack.NetStandard.WebApi
             }
 
             return _client.MakeRawUrlEncodedCall("admin.analytics.getFile", dict);
+        }
+
+        public Task<ChannelsActivityResponse> GetChannelsActivity(ChannelsActivityRequest request = null)
+        {
+            return _client.MakeUrlEncodedCall<ChannelsActivityResponse>("admin.analytics.channels.activity", request ?? new ChannelsActivityRequest());
+        }
+
+        public Task<ChannelsMetadataResponse> GetChannelsMetadata(ChannelsMetadataRequest request = null)
+        {
+            return _client.MakeUrlEncodedCall<ChannelsMetadataResponse>("admin.analytics.channels.metadata", request ?? new ChannelsMetadataRequest());
         }
 
         public Task<HttpResponseMessage> GetFile(bool metadataOnly)

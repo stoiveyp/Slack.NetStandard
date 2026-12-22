@@ -1,0 +1,137 @@
+{
+  "ok": true,
+  "traces_data": {
+    "resourceSpans": [
+      {
+        "resource": {
+          "attributes": [
+            {
+              "key": "service.name",
+              "value": {
+                "stringValue": "slackbot"
+              }
+            },
+            {
+              "key": "slack.enterprise_id",
+              "value": {
+                "stringValue": "E0123ABCD"
+              }
+            }
+          ]
+        },
+        "scopeSpans": [
+          {
+            "scope": {
+              "name": "slack.slackbot",
+              "version": "1"
+            },
+            "spans": [
+              {
+                "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                "spanId": "00f067aa0ba902b7",
+                "name": "invoke_agent slackbot",
+                "kind": 1,
+                "startTimeUnixNano": "1791221475379849000",
+                "endTimeUnixNano": "1791221483120000000",
+                "attributes": [
+                  {
+                    "key": "gen_ai.operation.name",
+                    "value": {
+                      "stringValue": "invoke_agent"
+                    }
+                  },
+                  {
+                    "key": "gen_ai.conversation.id",
+                    "value": {
+                      "stringValue": "1791221475379849"
+                    }
+                  },
+                  {
+                    "key": "gen_ai.slack.unique_id",
+                    "value": {
+                      "stringValue": "aQ3x7Kp2mZ9vB4nL8cR1tY6w"
+                    }
+                  },
+                  {
+                    "key": "gen_ai.slack.turn_number",
+                    "value": {
+                      "intValue": "1"
+                    }
+                  },
+                  {
+                    "key": "gen_ai.slack.is_bot_initiated",
+                    "value": {
+                      "boolValue": false
+                    }
+                  },
+                  {
+                    "key": "gen_ai.response.finish_reasons",
+                    "value": {
+                      "arrayValue": {
+                        "values": [
+                          {
+                            "stringValue": "completed"
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ],
+                "status": {
+                  "code": 0
+                }
+              },
+              {
+                "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+                "spanId": "a1b2c3d4e5f60718",
+                "parentSpanId": "00f067aa0ba902b7",
+                "name": "execute_tool mcp_search",
+                "kind": 1,
+                "startTimeUnixNano": "1791221477000000000",
+                "endTimeUnixNano": "1791221479400000000",
+                "attributes": [
+                  {
+                    "key": "gen_ai.operation.name",
+                    "value": {
+                      "stringValue": "execute_tool"
+                    }
+                  },
+                  {
+                    "key": "gen_ai.tool.name",
+                    "value": {
+                      "stringValue": "mcp_search"
+                    }
+                  },
+                  {
+                    "key": "gen_ai.slack.mcp.server",
+                    "value": {
+                      "stringValue": "Example App"
+                    }
+                  },
+                  {
+                    "key": "gen_ai.slack.tool.result_status",
+                    "value": {
+                      "stringValue": "error"
+                    }
+                  },
+                  {
+                    "key": "gen_ai.slack.unique_id",
+                    "value": {
+                      "stringValue": "aQ3x7Kp2mZ9vB4nL8cR1tY6w"
+                    }
+                  }
+                ],
+                "status": {
+                  "code": 2
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "response_metadata": {
+    "next_cursor": "dGVhbTpDMDYxRkE1UEI="
+  }
+}

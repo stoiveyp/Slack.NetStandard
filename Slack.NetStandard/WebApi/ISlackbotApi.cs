@@ -7,6 +7,12 @@ namespace Slack.NetStandard.WebApi
     {
         ISlackbotSkillsApi Skills { get; }
         ISlackbotSkillSetsApi SkillSets { get; }
+
+        /// <summary>Feedback given to Slackbot, newest first (slackbot.feedback.list). Org owner user token, slackbot.metrics:read.</summary>
+        Task<SlackbotFeedbackListResponse> ListFeedback(SlackbotMetricsRequest request);
+
+        /// <summary>Slackbot activity as OTLP JSON traces (slackbot.traces.list). Org owner user token, slackbot.metrics:read.</summary>
+        Task<SlackbotTracesListResponse> ListTraces(SlackbotMetricsRequest request);
     }
 
     public interface ISlackbotSkillSetsApi
