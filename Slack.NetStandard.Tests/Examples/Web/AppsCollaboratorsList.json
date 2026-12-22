@@ -1,0 +1,14 @@
+{
+  "ok": true,
+  "collaborators": [
+    {
+      "user_id": "U12345678"
+    },
+    {
+      "user_id": "U87654321"
+    }
+  ],
+  "response_metadata": {
+    "next_cursor": ""
+  }
+}

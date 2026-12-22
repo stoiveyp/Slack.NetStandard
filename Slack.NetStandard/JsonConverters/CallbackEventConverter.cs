@@ -41,6 +41,7 @@ namespace Slack.NetStandard.JsonConverters
                 AppInstalled.EventType => new AppInstalled(),
                 AppUninstalledTeam.EventType => new AppUninstalledTeam(),
                 EntityCommentsRequested.EventType => new EntityCommentsRequested(),
+                ManagedAppDeleted.EventType => new ManagedAppDeleted(),
                 SharedChannelInviteRequested.EventType => new SharedChannelInviteRequested(),
                 UserConnection.EventType => new UserConnection(),
                 UserConnectionStatusRequested.EventType => new UserConnectionStatusRequested(),

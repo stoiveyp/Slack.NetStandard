@@ -1,0 +1,5 @@
+{
+  "ok": false,
+  "error": "app_approval_request_eligible",
+  "oauth_authorize_url": "https://slack.com/oauth/v2/authorize?client_id=...&scope=chat:write&user_scope=&team=T09QDJ16458"
+}

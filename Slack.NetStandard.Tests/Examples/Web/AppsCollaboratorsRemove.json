@@ -1,0 +1,6 @@
+{
+  "ok": true,
+  "warnings": [
+    "Remember to rotate any secrets including app-level tokens that the removed app collaborator may have had access to"
+  ]
+}

@@ -37,6 +37,60 @@ namespace Slack.NetStandard.WebApi
                 new Newtonsoft.Json.Linq.JProperty("app_id", appId), new Newtonsoft.Json.Linq.JProperty("permissions", permissions)));
         }
 
+        public Task<ManagedInstallResponse> ManagedInstall(ManagedInstallRequest request)
+        {
+            return _client.MakeJsonCall<ManagedInstallRequest, ManagedInstallResponse>("apps.managedInstall", request);
+        }
+
+        public Task<WebApiResponse> RevokeManagedTeamAccess(string appId, string[] teamIds, bool? excludeFutureWorkspaces = null)
+        {
+            var request = new Newtonsoft.Json.Linq.JObject(
+                new Newtonsoft.Json.Linq.JProperty("app_id", appId),
+                new Newtonsoft.Json.Linq.JProperty("team_ids", new Newtonsoft.Json.Linq.JArray(teamIds)));
+            if (excludeFutureWorkspaces.HasValue)
+            {
+                request.Add("exclude_future_workspaces", excludeFutureWorkspaces.Value);
+            }
+
+            return _client.MakeJsonCall("apps.managed.teamAccess.revoke", request);
+        }
+
+        public Task<WebApiResponse> ConnectManager(string appId)
+        {
+            return _client.MakeJsonCall("apps.connectManager", new Newtonsoft.Json.Linq.JObject(new Newtonsoft.Json.Linq.JProperty("app_id", appId)));
+        }
+
+        public Task<WebApiResponse> DisconnectManager(string appId)
+        {
+            return _client.MakeJsonCall("apps.disconnectManager", new Newtonsoft.Json.Linq.JObject(new Newtonsoft.Json.Linq.JProperty("app_id", appId)));
+        }
+
+        public Task<WebApiResponse> AddCollaborator(string appId, string userId)
+        {
+            return _client.MakeUrlEncodedCall("apps.collaborators.add", new Dictionary<string, string> { { "app_id", appId }, { "user_id", userId } });
+        }
+
+        public Task<ListCollaboratorsResponse> ListCollaborators(string appId, string cursor = null, int? limit = null)
+        {
+            var dict = new Dictionary<string, string> { { "app_id", appId } };
+            if (!string.IsNullOrWhiteSpace(cursor))
+            {
+                dict.Add("cursor", cursor);
+            }
+
+            if (limit.HasValue)
+            {
+                dict.Add("limit", limit.Value.ToString());
+            }
+
+            return _client.MakeUrlEncodedCall<ListCollaboratorsResponse>("apps.collaborators.list", dict);
+        }
+
+        public Task<RemoveCollaboratorResponse> RemoveCollaborator(string appId, string userId)
+        {
+            return _client.MakeUrlEncodedCall<RemoveCollaboratorResponse>("apps.collaborators.remove", new Dictionary<string, string> { { "app_id", appId }, { "user_id", userId } });
+        }
+
         public Task<WebApiResponse> UpdateUserConnection(string userId, string status)
         {
             return _client.MakeJsonCall("apps.user.connection.update", new Newtonsoft.Json.Linq.JObject(
