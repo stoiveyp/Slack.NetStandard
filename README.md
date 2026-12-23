@@ -124,6 +124,7 @@ because Slack may document them differently or change them.
 | `fallback_canary` | `FallbackCanary` |
 | `plan_id` on `plan` | `Plan.PlanId` |
 | `image_width`, `image_height`, `image_bytes`, `fallback` on `image` | `Image.ImageWidth`, `ImageHeight`, `ImageBytes`, `Fallback` |
+| `question` (documented ahead of release then withdrawn by Slack, currently rejected with `invalid_blocks`) | `Question`, `QuestionItem`, `QuestionOption`, `QuestionAnswer` |
 
 To use them knowingly, suppress the diagnostic:
 

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using Newtonsoft.Json;
 
@@ -7,7 +8,10 @@ namespace Slack.NetStandard.Messages.Blocks
     /// <summary>
     /// Asks the user one or more multiple-choice questions. Only supported in messages.
     /// The answers are sent in a block_actions payload whose action has the <see cref="SubmitActionId"/> action id.
+    /// Not released yet: Slack published its documentation ahead of release, then withdrew it. The API currently answers
+    /// <c>invalid_blocks</c>, and the format may still change.
     /// </summary>
+    [Experimental(ExperimentalFeatures.DiagnosticId)]
     public class Question : IMessageBlock
     {
         public const string MessageBlockType = "question";
@@ -65,6 +69,7 @@ namespace Slack.NetStandard.Messages.Blocks
         }
     }
 
+    [Experimental(ExperimentalFeatures.DiagnosticId)]
     public class QuestionItem
     {
         public QuestionItem() { }
@@ -95,6 +100,7 @@ namespace Slack.NetStandard.Messages.Blocks
         public bool? MultiSelect { get; set; }
     }
 
+    [Experimental(ExperimentalFeatures.DiagnosticId)]
     public class QuestionOption
     {
         public QuestionOption() { }
@@ -120,6 +126,7 @@ namespace Slack.NetStandard.Messages.Blocks
     }
 
     /// <summary>Answer recorded by Slack on a submitted <see cref="Blocks.Question"/> block.</summary>
+    [Experimental(ExperimentalFeatures.DiagnosticId)]
     public class QuestionAnswer
     {
         [JsonProperty("question", NullValueHandling = NullValueHandling.Ignore)]
