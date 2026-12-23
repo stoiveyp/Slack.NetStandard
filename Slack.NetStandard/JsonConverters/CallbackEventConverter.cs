@@ -36,6 +36,16 @@ namespace Slack.NetStandard.JsonConverters
         {
             return type switch
             {
+                AppContextChanged.EventType => new AppContextChanged(),
+                AppDeleted.EventType => new AppDeleted(),
+                AppInstalled.EventType => new AppInstalled(),
+                AppUninstalledTeam.EventType => new AppUninstalledTeam(),
+                EntityCommentsRequested.EventType => new EntityCommentsRequested(),
+                ManagedAppDeleted.EventType => new ManagedAppDeleted(),
+                SharedChannelInviteRequested.EventType => new SharedChannelInviteRequested(),
+                UserConnection.EventType => new UserConnection(),
+                UserConnectionStatusRequested.EventType => new UserConnectionStatusRequested(),
+                UserGuestStatusChanged.EventType => new UserGuestStatusChanged(),
                 AppHomeOpened.EventType => new AppHomeOpened(),
                 AppMention.EventType => new AppMention(),
                 AppRequested.EventType => new AppRequested(),
@@ -110,8 +120,12 @@ namespace Slack.NetStandard.JsonConverters
                 UserStatusChanged.EventType => new UserStatusChanged(),
                 UserProfileChanged.EventType => new UserProfileChanged(),
                 FunctionExecuted.EventType => new FunctionExecuted(),
+#pragma warning disable CS0618 // assistant_thread_started is kept for apps still on assistant_view
                 AssistantThreadStarted.EventType => new AssistantThreadStarted(),
+#pragma warning restore CS0618
                 AssistantThreadContextChanged.EventType => new AssistantThreadContextChanged(),
+                AgentSessionStopped.EventType => new AgentSessionStopped(),
+                AgentSessionTitleChanged.EventType => new AgentSessionTitleChanged(),
                 _ => new CallbackEvent()
             };
         }
@@ -127,6 +141,18 @@ namespace Slack.NetStandard.JsonConverters
                 MeMessage.MessageSubType => new MeMessage(),
                 EkmAccessDenied.MessageSubType => new EkmAccessDenied(),
                 BotMessage.MessageSubType => new BotMessage(),
+                ChannelJoin.MessageSubType => new ChannelJoin(),
+                ChannelLeave.MessageSubType => new ChannelLeave(),
+                ChannelTopic.MessageSubType => new ChannelTopic(),
+                ChannelPurpose.MessageSubType => new ChannelPurpose(),
+                ChannelName.MessageSubType => new ChannelName(),
+                ChannelArchiveMessage.MessageSubType => new ChannelArchiveMessage(),
+                ChannelUnarchiveMessage.MessageSubType => new ChannelUnarchiveMessage(),
+                ChannelConvertToPrivate.MessageSubType => new ChannelConvertToPrivate(),
+                ChannelConvertToPublic.MessageSubType => new ChannelConvertToPublic(),
+                ReminderAdd.MessageSubType => new ReminderAdd(),
+                PinnedItemMessage.MessageSubType => new PinnedItemMessage(),
+                UnpinnedItemMessage.MessageSubType => new UnpinnedItemMessage(),
                 _ => (IMessageCallbackEvent)new MessageCallbackEvent()
             };
         }

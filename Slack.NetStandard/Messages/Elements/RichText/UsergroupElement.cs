@@ -2,7 +2,7 @@
 
 namespace Slack.NetStandard.Messages.Elements.RichText;
 
-public class UsergroupElement : RichTextElement
+public class UsergroupElement : StyledRichTextElement
 {
     public const string ElementName = "usergroup";
 

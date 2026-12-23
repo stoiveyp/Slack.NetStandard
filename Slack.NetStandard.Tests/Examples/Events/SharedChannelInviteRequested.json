@@ -1,0 +1,50 @@
+{
+  "type": "shared_channel_invite_requested",
+  "is_external_limited": false,
+  "channel": {
+    "id": "C012AB3CD",
+    "is_im": false,
+    "is_private": false,
+    "date_created": 1626876000,
+    "name": "project-x"
+  },
+  "actor": {
+    "id": "U012A3CDE",
+    "team_id": "T012AB3C4",
+    "name": "alice",
+    "who_can_share_contact_card": "EVERYONE",
+    "updated": 1626876000,
+    "profile": {
+      "real_name": "Alice Example",
+      "display_name": "alice",
+      "real_name_normalized": "Alice Example",
+      "display_name_normalized": "alice",
+      "team": "T012AB3C4",
+      "avatar_hash": "g1234567890",
+      "email": "alice@example.com",
+      "image_24": "https://a.slack-edge.com/.../img_24.jpg"
+    }
+  },
+  "target_users": [
+    {
+      "invite_id": "I0123456",
+      "email": "bob@example.org"
+    }
+  ],
+  "teams_in_channel": [
+    {
+      "id": "T012AB3C4",
+      "name": "Acme",
+      "avatar_base_url": "https://ca.slack-edge.com/",
+      "domain": "acme",
+      "icon": {
+        "image_34": "https://a.slack-edge.com/.../34.png",
+        "image_default": true
+      },
+      "is_verified": false,
+      "requires_sponsorship": false,
+      "date_created": 1500000000
+    }
+  ],
+  "event_ts": "1626876010.000100"
+}

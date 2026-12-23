@@ -1,0 +1,15 @@
+{
+  "ok": true,
+  "skill_set": {
+    "id": "F0123ABC456",
+    "display_name": "Sales toolkit",
+    "description": "Skills for preparing customer calls and following up on deals.",
+    "access": "owner",
+    "is_in_library": true,
+    "skill_count": 0,
+    "creator_id": "U0123ABCD",
+    "date_created": 1790000000,
+    "date_updated": 1790000000,
+    "permalink": "https://example.slack.com/docs/T0123ABCD/F0123ABC456"
+  }
+}

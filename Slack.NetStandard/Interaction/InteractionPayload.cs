@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
+using Newtonsoft.Json.Linq;
 using Slack.NetStandard.ApiCommon;
 using Slack.NetStandard.JsonConverters;
 using Slack.NetStandard.Objects;
@@ -37,6 +38,18 @@ namespace Slack.NetStandard.Interaction
 
         [JsonProperty("is_enterprise_install", NullValueHandling = NullValueHandling.Ignore)]
         public bool? IsEnterpriseInstall { get; set; }
+
+        /// <summary>Token of the bot, sent when the interaction comes from a function (workflow step). Shape not detailed in the reference.</summary>
+        [JsonProperty("bot_access_token", NullValueHandling = NullValueHandling.Ignore)]
+        public string BotAccessToken { get; set; }
+
+        /// <summary>Function execution data, sent when the interaction comes from a function. Shape not documented in the reference.</summary>
+        [JsonProperty("function_data", NullValueHandling = NullValueHandling.Ignore)]
+        public JObject FunctionData { get; set; }
+
+        /// <summary>Interactivity context (<c>interactivity_pointer</c>, <c>interactor</c>) sent for function interactions. Shape not documented in the reference.</summary>
+        [JsonProperty("interactivity", NullValueHandling = NullValueHandling.Ignore)]
+        public JObject Interactivity { get; set; }
 
         [JsonExtensionData]
         public Dictionary<string,object> OtherFields { get; set; }

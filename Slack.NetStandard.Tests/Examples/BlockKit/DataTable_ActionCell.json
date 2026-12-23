@@ -1,0 +1,15 @@
+{
+  "type": "data_table",
+  "caption": "Tickets",
+  "rows": [
+    [ { "type": "raw_text", "text": "Name" }, { "type": "raw_text", "text": "Action" } ],
+    [
+      { "type": "raw_text", "text": "Ticket 1" },
+      {
+        "type": "action_cell",
+        "element": { "type": "button", "text": { "type": "plain_text", "text": "Open" }, "action_id": "open_1" },
+        "fallback": { "type": "raw_text", "text": "Open" }
+      }
+    ]
+  ]
+}

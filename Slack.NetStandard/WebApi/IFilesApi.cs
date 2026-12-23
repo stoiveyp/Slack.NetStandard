@@ -7,6 +7,9 @@ namespace Slack.NetStandard.WebApi
     public interface IFilesApi
     {
         Task<WebApiResponse> Delete(string file);
+
+        /// <summary>Deletes a file comment (files.comments.delete).</summary>
+        Task<WebApiResponse> DeleteComment(string file, string commentId);
         Task<FileResponse> Info(string file);
 
         Task<FileListResponse> List(FileListRequest request);

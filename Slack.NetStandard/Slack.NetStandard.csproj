@@ -17,6 +17,7 @@
     <RepositoryUrl>https://github.com/stoiveyp/Slack.NetStandard</RepositoryUrl>
     <PackageTags>slack, workflow, events api, web api</PackageTags>
     <LangVersion>latest</LangVersion>
+    <NoWarn>$(NoWarn);SLACKEXP001</NoWarn>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">

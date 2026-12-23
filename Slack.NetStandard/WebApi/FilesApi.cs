@@ -20,6 +20,11 @@ namespace Slack.NetStandard.WebApi
             return _client.MakeUrlEncodedCall("files.delete", new Dictionary<string, string> {{"file", file}});
         }
 
+        public Task<WebApiResponse> DeleteComment(string file, string commentId)
+        {
+            return _client.MakeUrlEncodedCall("files.comments.delete", new Dictionary<string, string> { { "file", file }, { "id", commentId } });
+        }
+
         public Task<FileResponse> Info(string file)
         {
             return _client.MakeUrlEncodedCall<FileResponse>("files.info", new Dictionary<string, string> { { "file", file } });

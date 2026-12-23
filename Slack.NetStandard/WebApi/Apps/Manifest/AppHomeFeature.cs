@@ -12,4 +12,10 @@ public class AppHomeFeature
 
     [JsonProperty("messages_tab_read_only_enabled",NullValueHandling = NullValueHandling.Ignore)]
     public bool? MessagesTabReadOnlyEnabled { get; set; }
+
+    /// <summary>
+    /// Tasks tab of an agent (requires agent_view and the assistant:write scope). On by default; false turns it off for all installs and pauses existing tasks.
+    /// </summary>
+    [JsonProperty("agent_tasks_enabled",NullValueHandling = NullValueHandling.Ignore)]
+    public bool? AgentTasksEnabled { get; set; }
 }

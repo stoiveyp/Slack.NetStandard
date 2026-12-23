@@ -211,6 +211,14 @@ namespace Slack.NetStandard.Tests
         }
 
         [Fact]
+        public void WorkflowButton()
+        {
+            var block = Utility.AssertType<Section>("Blocks_WorkflowButton.json");
+            var button = Assert.IsType<WorkflowButton>(block.Accessory);
+            Assert.Equal("input_parameter_a", button.Workflow.Trigger.CustomizableInputParameters[0].Name);
+        }
+
+        [Fact]
         public void FeedbackButtons()
         {
             Utility.AssertSubType<IContextActionsElement, FeedbackButtons>("Blocks_FeedbackButtons.json");
@@ -220,6 +228,16 @@ namespace Slack.NetStandard.Tests
         public void Table()
         {
             Utility.AssertSubType<IMessageBlock, Table>("Blocks_Table.json");
+        }
+
+        [Fact]
+        public void TableWithNullCell()
+        {
+            const string json = "{\"type\":\"table\",\"rows\":[[{\"type\":\"raw_text\",\"text\":\"A\"},null,{\"type\":\"raw_text\",\"text\":\"C\"}]]}";
+            var table = new Newtonsoft.Json.JsonSerializer().Deserialize<IMessageBlock>(new Newtonsoft.Json.JsonTextReader(new System.IO.StringReader(json))) as Table;
+            Assert.NotNull(table);
+            Assert.Equal(3, table.Rows[0].Cells.Count);
+            Assert.Equal("C", ((RawTextCell)table.Rows[0].Cells[2]).Text);
         }
 
         [Fact]

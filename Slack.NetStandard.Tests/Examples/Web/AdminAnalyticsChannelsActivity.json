@@ -1,0 +1,24 @@
+{
+  "ok": true,
+  "date": "2026-09-30",
+  "available_date_range": {
+    "start_date": "2025-11-01",
+    "end_date": "2026-09-30"
+  },
+  "channels": [
+    {
+      "channel_id": "C0123ABCD",
+      "team_id": "T0123ABCD",
+      "message_count": 42,
+      "member_message_count": 40,
+      "members_who_posted_count": 15,
+      "reaction_count": 30,
+      "members_who_reacted_count": 12,
+      "members_who_viewed_count": 80
+    }
+  ],
+  "total_count": 860,
+  "response_metadata": {
+    "next_cursor": "Y2hhbm5lbHNfYWN0aXZpdHk6QW9JSUtqWTA="
+  }
+}

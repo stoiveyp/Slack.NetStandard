@@ -7,5 +7,7 @@ namespace Slack.NetStandard
     public interface IEntityApi
     {
         Task<WebApiResponse> PresentDetails(PresentDetailsRequest request);
+        Task<WebApiResponse> PresentComments(PresentCommentsRequest request);
+        Task<WebApiResponse> AcknowledgeCommentAction(AcknowledgeCommentActionRequest request);
     }
 }

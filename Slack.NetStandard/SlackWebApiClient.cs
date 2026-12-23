@@ -90,11 +90,32 @@ namespace Slack.NetStandard
         private IAssistantApi _assistant;
         public IAssistantApi Assistant => _assistant ??= new AssistantApi(this);
 
+        private IAgentsApi _agents;
+        public IAgentsApi Agents => _agents ??= new AgentsApi(this);
+
         private IWorkflowsApi _workflows;
         public IWorkflowsApi Workflows => _workflows ??= new WorkflowsApi(this);
 
         private ISlackListsApi _slackLists;
         public ISlackListsApi SlackLists => _slackLists ??= new SlackListsApi(this);
+
+        private IOAuthApi _oauth;
+        public IOAuthApi OAuth => _oauth ??= new OAuthApi(this);
+
+        private IOpenIdConnectApi _openIdConnect;
+        public IOpenIdConnectApi OpenIdConnect => _openIdConnect ??= new OpenIdConnectApi(this);
+
+        private IToolingApi _tooling;
+        public IToolingApi Tooling => _tooling ??= new ToolingApi(this);
+
+        private ISlackbotApi _slackbot;
+        public ISlackbotApi Slackbot => _slackbot ??= new SlackbotApi(this);
+
+        private ITodosApi _todos;
+        public ITodosApi Todos => _todos ??= new TodosApi(this);
+
+        private IBlocksApi _blocks;
+        public IBlocksApi Blocks => _blocks ??= new BlocksApi(this);
 
         private IEntityApi _entity;
         public IEntityApi Entity => _entity ??= new EntityApi(this);

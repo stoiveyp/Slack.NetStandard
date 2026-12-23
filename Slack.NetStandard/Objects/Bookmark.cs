@@ -15,6 +15,10 @@ namespace Slack.NetStandard.Objects
         [JsonProperty("channel_id")]
         public string Channel { get; set; }
 
+        /// <summary>Id of the folder (local_folder bookmark) this bookmark is in, or null.</summary>
+        [JsonProperty("parent_id",NullValueHandling = NullValueHandling.Ignore)]
+        public string ParentId { get; set; }
+
         [JsonProperty("title",NullValueHandling = NullValueHandling.Ignore)]
         public string Title { get; set; }
 
@@ -54,6 +58,9 @@ namespace Slack.NetStandard.Objects
 
         [JsonProperty("app_id",NullValueHandling = NullValueHandling.Ignore)]
         public string AppId { get; set; }
+
+        [JsonProperty("app_action_id",NullValueHandling = NullValueHandling.Ignore)]
+        public string AppActionId { get; set; }
 
         [JsonExtensionData]
         public Dictionary<string, object> OtherFields { get; set; }

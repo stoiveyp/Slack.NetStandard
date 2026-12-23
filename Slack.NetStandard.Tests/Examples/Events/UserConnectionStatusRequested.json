@@ -1,0 +1,5 @@
+{
+  "type": "user_connection_status_requested",
+  "user": "U123ABC456",
+  "event_ts": "1764264284.841251"
+}

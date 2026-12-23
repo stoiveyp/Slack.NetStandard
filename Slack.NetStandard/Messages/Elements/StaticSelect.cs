@@ -50,6 +50,13 @@ namespace Slack.NetStandard.Messages.Elements
         [JsonProperty("focus_on_load", NullValueHandling = NullValueHandling.Ignore)]
         public bool? FocusOnLoad { get; set; }
 
+        /// <summary>
+        /// Whether the menu shows a search input (desktop and web only). When omitted, the menu shows one until
+        /// the new default reaches the workspace (January 13 to 20, 2027), and doesn't after that.
+        /// </summary>
+        [JsonProperty("show_search_input", NullValueHandling = NullValueHandling.Ignore)]
+        public bool? ShowSearchInput { get; set; }
+
         public bool ShouldSerializeOptions() => Options.Any();
         public bool ShouldSerializeOptionGroups() => OptionGroups.Any();
     }

@@ -1,0 +1,9 @@
+{
+  "ok": true,
+  "token": "xoxe.xoxp-1-example",
+  "refresh_token": "xoxe-1-example",
+  "team_id": "T0123ABC",
+  "user_id": "U0123ABC",
+  "iat": 1633095660,
+  "exp": 1633138860
+}

@@ -1,0 +1,12 @@
+{
+  "type": "app_context_changed",
+  "context": {
+    "entities": [
+      {
+        "type": "slack#/types/channel_id",
+        "value": "C01234ABDCE",
+        "team_id": "T0ABCDE6543"
+      }
+    ]
+  }
+}

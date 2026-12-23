@@ -46,6 +46,18 @@ namespace Slack.NetStandard.JsonConverters
             {SectionElement.ElementName,typeof(SectionElement) },
             {ListElement.ElementName,typeof(ListElement) },
             {QuoteElement.ElementName,typeof(QuoteElement) },
+            {TagElement.ElementName, typeof(TagElement)},
+            {CitationElement.ElementName, typeof(CitationElement)},
+            {WorkflowMentionElement.ElementName, typeof(WorkflowMentionElement)},
+            {WorkObjectMentionElement.ElementName, typeof(WorkObjectMentionElement)},
+            {MessageMentionElement.ElementName, typeof(MessageMentionElement)},
+            {AttachmentMentionElement.ElementName, typeof(AttachmentMentionElement)},
+            {ListRecordElement.ElementName, typeof(ListRecordElement)},
+            {CanvasElement.ElementName, typeof(CanvasElement)},
+            {SalesforceDataFieldElement.ElementName, typeof(SalesforceDataFieldElement)},
+            {CanvasUserMentionElement.ElementName, typeof(CanvasUserMentionElement)},
+            {CanvasMessageUnfurlElement.ElementName, typeof(CanvasMessageUnfurlElement)},
+            {FileElement.ElementName, typeof(FileElement)},
         };
 
         private RichTextElement GetComponent(string type)
@@ -53,7 +65,7 @@ namespace Slack.NetStandard.JsonConverters
             return (RichTextElement)(
                 IMessageElementLookup.ContainsKey(type)
                     ? Activator.CreateInstance(IMessageElementLookup[type])
-                    : new UnknownRichTextElement());
+                    : new UnknownRichTextElement(type));
         }
     }
 }

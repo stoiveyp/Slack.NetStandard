@@ -1,0 +1,20 @@
+{
+  "ok": true,
+  "views": [
+    {
+      "view_id": "T1234567890",
+      "view_key": "reports/coverage.html",
+      "file_id": "F1234567890",
+      "label": "Coverage",
+      "content_version": 3,
+      "date_added": 1717171717
+    },
+    {
+      "view_id": "T0987654321",
+      "file_id": "F0987654321",
+      "label": "Diff",
+      "content_version": 5,
+      "date_added": 1717171800
+    }
+  ]
+}

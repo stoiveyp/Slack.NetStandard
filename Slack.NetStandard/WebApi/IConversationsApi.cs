@@ -22,6 +22,9 @@ namespace Slack.NetStandard.WebApi
 
         Task<WebApiResponse> Kick(string channel, string user);
 
+        /// <summary>Sets the read cursor of a conversation to the message with the given timestamp (conversations.mark).</summary>
+        Task<WebApiResponse> Mark(string channel, string ts);
+
         Task<WebApiResponse> Leave(string channel);
 
         Task<ChannelListResponse> List(ConversationListRequest request);
@@ -46,6 +49,11 @@ namespace Slack.NetStandard.WebApi
         Task<AcceptSharedInviteResponse> AcceptSharedInvite(AcceptSharedInviteRequest request);
         Task<WebApiResponse> ApproveSharedInvite(string inviteId, string teamId);
         Task<WebApiResponse> DeclineSharedInvite(string inviteId, string teamId);
+        /// <summary>Upgrades or downgrades the external invite permissions of a channel for a team (conversations.externalInvitePermissions.set).</summary>
+        Task<WebApiResponse> SetExternalInvitePermissions(string channel, string targetTeam, string action);
+
+        IConversationsRequestSharedInviteApi RequestSharedInvite { get; }
+
         Task<WebApiResponse> DisconnectShared(string channelId, params string[] leavingTeamIds);
 
         Task<ListConnectInviteResponse> ListConnectInvites(int count);
@@ -54,5 +62,17 @@ namespace Slack.NetStandard.WebApi
         Task<ListConnectInviteResponse> ListConnectInvitesForTeam(string teamId, int count);
         Task<ListConnectInviteResponse> ListConnectInvitesForTeam(string teamId, string cursorId = null, int? count = null);
         Task<CanvasesCreateResponse> CreateCanvas(string channelId, CanvasContent content = null);
+    }
+
+    /// <summary>Requests to add external users to channels (scope conversations.connect:manage).</summary>
+    public interface IConversationsRequestSharedInviteApi
+    {
+        Task<RequestSharedInviteResponse> Approve(RequestSharedInviteApproveRequest request);
+        Task<RequestSharedInviteResponse> Approve(string inviteId);
+
+        /// <param name="message">Explains why the invite was denied, sent to the requester. 560 characters at most.</param>
+        Task<RequestSharedInviteResponse> Deny(string inviteId, string message = null);
+
+        Task<RequestSharedInviteListResponse> List(RequestSharedInviteListRequest request = null);
     }
 }

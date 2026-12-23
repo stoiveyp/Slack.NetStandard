@@ -1,0 +1,25 @@
+{
+  "ok": true,
+  "date": "2026-09-30",
+  "channels": [
+    {
+      "channel_id": "C0123ABCD",
+      "team_id": "T0123ABCD",
+      "name": "launch-planning",
+      "topic": "Launch on Oct 15",
+      "purpose": "Coordinating the fall launch",
+      "date_created": 1693526400,
+      "is_private": false,
+      "is_ext_shared": false,
+      "is_org_shared": false,
+      "total_member_count": 120,
+      "full_member_count": 110,
+      "guest_member_count": 10,
+      "date_last_message_posted": 1790798400
+    }
+  ],
+  "total_count": 3,
+  "response_metadata": {
+    "next_cursor": "Y2hhbm5lbHNfbWV0YWRhdGE6QW9JSUtqWTA="
+  }
+}

@@ -529,12 +529,14 @@ namespace Slack.NetStandard.Tests
             Assert.Null(result.OtherFields);
         }
 
+#pragma warning disable CS0618 // legacy assistant_view event
         [Fact]
         public void AssistantThreadStarted()
         {
             var result = Utility.AssertSubType<CallbackEvent, AssistantThreadStarted>("Events_AssistantThreadStarted.json");
             Assert.Null(result.OtherFields);
         }
+#pragma warning restore CS0618
 
         [Fact]
         public void AssistantThreadContextChanged()
@@ -544,10 +546,153 @@ namespace Slack.NetStandard.Tests
         }
 
         [Fact]
+        public void AgentSessionStopped()
+        {
+            var result = Utility.AssertSubType<CallbackEvent, AgentSessionStopped>("Events_AgentSessionStopped.json");
+            Assert.Null(result.OtherFields);
+            Assert.Equal("1782234987.693923", Assert.Single(result.StreamingMessageTimestamps));
+        }
+
+        [Fact]
+        public void AgentSessionTitleChanged()
+        {
+            var result = Utility.AssertSubType<CallbackEvent, AgentSessionTitleChanged>("Events_AgentSessionTitleChanged.json");
+            Assert.Null(result.OtherFields);
+            Assert.Equal("Scuba diving research", result.PreviousTitle);
+        }
+
+        [Fact]
         public void EntityDetailsRequested()
         {
             var result = Utility.AssertSubType<CallbackEvent, EntityDetailsRequested>("Events_EntityDetailsRequested.json");
             Assert.Null(result.OtherFields);
+        }
+
+        [Fact]
+        public void EventAppInstalled()
+        {
+            Utility.AssertSubType<CallbackEvent, AppInstalled>("Events/AppInstalled.json");
+        }
+
+        [Fact]
+        public void EventAppDeleted()
+        {
+            Utility.AssertSubType<CallbackEvent, AppDeleted>("Events/AppDeleted.json");
+        }
+
+        [Fact]
+        public void EventAppUninstalledTeam()
+        {
+            Utility.AssertSubType<CallbackEvent, AppUninstalledTeam>("Events/AppUninstalledTeam.json");
+        }
+
+        [Fact]
+        public void EventAppContextChanged()
+        {
+            Utility.AssertSubType<CallbackEvent, AppContextChanged>("Events/AppContextChanged.json");
+        }
+
+        [Fact]
+        public void EventEntityCommentsRequested()
+        {
+            Utility.AssertSubType<CallbackEvent, EntityCommentsRequested>("Events/EntityCommentsRequested.json");
+        }
+
+        [Fact]
+        public void EventUserConnectionConnect()
+        {
+            Utility.AssertSubType<CallbackEvent, UserConnection>("Events/UserConnectionConnect.json");
+        }
+
+        [Fact]
+        public void EventUserConnectionDisconnect()
+        {
+            Utility.AssertSubType<CallbackEvent, UserConnection>("Events/UserConnectionDisconnect.json");
+        }
+
+        [Fact]
+        public void EventUserConnectionStatusRequested()
+        {
+            var evt = Utility.AssertSubType<CallbackEvent, UserConnectionStatusRequested>("Events/UserConnectionStatusRequested.json");
+            Assert.Equal("U123ABC456", evt.User);
+        }
+
+        [Fact]
+        public void EventUserGuestStatusChanged()
+        {
+            Utility.AssertSubType<CallbackEvent, UserGuestStatusChanged>("Events/UserGuestStatusChanged.json", "cache_ts"); // the reference documents cache_ts as a number here, as a string for other user events
+        }
+
+        [Fact]
+        public void EventSharedChannelInviteRequested()
+        {
+            Utility.AssertSubType<CallbackEvent, SharedChannelInviteRequested>("Events/SharedChannelInviteRequested.json");
+        }
+
+        [Fact]
+        public void EventChannelJoin()
+        {
+            Utility.AssertSubType<ICallbackEvent, ChannelJoin>("Events/ChannelJoin.json");
+        }
+
+        [Fact]
+        public void EventChannelLeave()
+        {
+            Utility.AssertSubType<ICallbackEvent, ChannelLeave>("Events/ChannelLeave.json");
+        }
+
+        [Fact]
+        public void EventChannelTopic()
+        {
+            Utility.AssertSubType<ICallbackEvent, ChannelTopic>("Events/ChannelTopic.json");
+        }
+
+        [Fact]
+        public void EventChannelPurpose()
+        {
+            Utility.AssertSubType<ICallbackEvent, ChannelPurpose>("Events/ChannelPurpose.json");
+        }
+
+        [Fact]
+        public void EventChannelName()
+        {
+            Utility.AssertSubType<ICallbackEvent, ChannelName>("Events/ChannelName.json");
+        }
+
+        [Fact]
+        public void EventChannelArchiveMessage()
+        {
+            Utility.AssertSubType<ICallbackEvent, ChannelArchiveMessage>("Events/ChannelArchiveMessage.json");
+        }
+
+        [Fact]
+        public void EventChannelConvertToPrivate()
+        {
+            Utility.AssertSubType<ICallbackEvent, ChannelConvertToPrivate>("Events/ChannelConvertToPrivate.json");
+        }
+
+        [Fact]
+        public void EventReminderAdd()
+        {
+            Utility.AssertSubType<ICallbackEvent, ReminderAdd>("Events/ReminderAdd.json");
+        }
+
+        [Fact]
+        public void EventPinnedItemMessage()
+        {
+            Utility.AssertSubType<ICallbackEvent, PinnedItemMessage>("Events/PinnedItemMessage.json");
+        }
+
+        [Fact]
+        public void EventUnpinnedItemMessage()
+        {
+            Utility.AssertSubType<ICallbackEvent, UnpinnedItemMessage>("Events/UnpinnedItemMessage.json");
+        }
+
+        [Fact]
+        public void EventAppMentionDocument()
+        {
+            Utility.AssertSubType<CallbackEvent, AppMention>("Events/AppMentionDocument.json");
         }
     }
 }

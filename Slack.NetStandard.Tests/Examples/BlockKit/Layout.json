@@ -1,0 +1,15 @@
+{
+  "type": "layout",
+  "label": "Order summary",
+  "is_label_visible": true,
+  "grid_lines": "rows",
+  "rows": [
+    {
+      "items": [
+        { "block": { "type": "section", "text": { "type": "mrkdwn", "text": "*Left*", "verbatim": false } }, "width": "wide" },
+        { "block": { "type": "divider" }, "horizontal_alignment": "center" }
+      ]
+    }
+  ],
+  "fallback": [ { "type": "divider" } ]
+}

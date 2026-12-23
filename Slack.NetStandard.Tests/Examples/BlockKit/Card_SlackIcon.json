@@ -1,0 +1,5 @@
+{
+  "type": "card",
+  "slack_icon": { "type": "icon", "name": "bookmark" },
+  "title": { "type": "plain_text", "text": "Saved" }
+}

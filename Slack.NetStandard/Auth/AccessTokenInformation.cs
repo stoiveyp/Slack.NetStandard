@@ -15,6 +15,14 @@ namespace Slack.NetStandard.Auth
         [JsonProperty("refresh_token",NullValueHandling = NullValueHandling.Ignore)]
         public string RefreshToken { get; set; }
 
+        /// <summary>"bot" or "user".</summary>
+        [JsonProperty("token_type", NullValueHandling = NullValueHandling.Ignore)]
+        public string TokenType { get; set; }
+
+        /// <summary>OpenID Connect identity token, sent for the openid scopes (Sign in with Slack).</summary>
+        [JsonProperty("id_token", NullValueHandling = NullValueHandling.Ignore)]
+        public string IdToken { get; set; }
+
         [JsonProperty("scope",NullValueHandling = NullValueHandling.Ignore)]
         public string Scope { get; set; }
 

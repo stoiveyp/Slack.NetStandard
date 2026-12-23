@@ -55,7 +55,8 @@ namespace Slack.NetStandard.JsonConverters
             {DateTimePicker.ElementType,typeof(DateTimePicker) },
             {Number.ElementType, typeof(Number)},
             {RichTextInput.ElementType, typeof(RichTextInput)},
-            {Files.ElementType, typeof(Files)}
+            {Files.ElementType, typeof(Files)},
+            {WorkflowButton.ElementType, typeof(WorkflowButton)}
         };
 
         private IMessageElement GetComponent(string type)

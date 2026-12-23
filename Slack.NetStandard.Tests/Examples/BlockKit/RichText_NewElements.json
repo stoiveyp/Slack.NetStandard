@@ -1,0 +1,31 @@
+{
+  "type": "rich_text",
+  "elements": [
+    {
+      "type": "rich_text_section",
+      "elements": [
+        { "type": "tag", "text": "In progress", "color": "blue" },
+        { "type": "citation", "url": "https://example.com/source", "text": "Source", "index": 1,
+          "details": { "citation_type": "file", "descriptor": "Team canvas", "file_id": "F0ABCDEFG12" }, "from_llm": true },
+        { "type": "workflow_mention", "workflow_id": "Wf123", "function_trigger_id": "Ft123", "text": "Run" },
+        { "type": "work_object_mention", "entity_id": "E123", "app_id": "A123", "text": "Object", "url": "https://example.com/o" },
+        { "type": "message_mention", "channel_id": "C123", "message_ts": "1720710212.123456" },
+        { "type": "attachment_mention", "url": "https://example.com/a", "icon_name": "sf-account" },
+        { "type": "list_record", "file_id": "F123", "record_id": "Rec1" },
+        { "type": "canvas", "file_id": "F123", "hide_title": true },
+        { "type": "salesforce_data_field", "salesforce_record_id": "001ABC", "salesforce_include_field_label": true },
+        { "type": "canvas_user_mention", "user_id": "U123" },
+        { "type": "canvas_message_unfurl", "root_message_ts": "1720710212.123456", "root_message_channel": "C123" },
+        { "type": "file", "file_id": "F123", "is_skill_invocation": false },
+        { "type": "link", "url": "https://example.com", "unsafe": true, "from_llm": false },
+        { "type": "date", "timestamp": 1720710212, "format": "{date_long}", "fallback": "July 11", "timezone": "Europe/Paris" },
+        { "type": "broadcast", "range": "here", "style": { "bold": true } },
+        { "type": "color", "value": "#FF0000", "style": { "italic": true } },
+        { "type": "usergroup", "usergroup_id": "S123", "style": { "bold": true } },
+        { "type": "channel", "channel_id": "C123", "tab_id": "canvases" },
+        { "type": "user", "user_id": "U123", "from_llm": true },
+        { "type": "some_future_element", "foo": "bar" }
+      ]
+    }
+  ]
+}

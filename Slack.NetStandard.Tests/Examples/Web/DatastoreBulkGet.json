@@ -1,0 +1,10 @@
+{
+  "ok": true,
+  "datastore": "delicious_meals",
+  "items": [
+    {
+      "id": "12462",
+      "meal": "Shawarma"
+    }
+  ]
+}

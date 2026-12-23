@@ -1,0 +1,5 @@
+{
+  "type": "alert",
+  "text": { "type": "mrkdwn", "text": "All good.", "verbatim": false },
+  "level": "success"
+}

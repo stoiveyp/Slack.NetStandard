@@ -2,7 +2,7 @@
 
 namespace Slack.NetStandard.Messages.Elements.RichText;
 
-public class ColorElement : RichTextElement
+public class ColorElement : StyledRichTextElement
 {
     public const string ElementName = "color";
 

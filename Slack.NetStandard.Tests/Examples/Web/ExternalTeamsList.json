@@ -1,0 +1,40 @@
+{
+  "ok": true,
+  "organizations": [
+    {
+      "team_id": "T123ABC456",
+      "team_name": "Sandra Inc.",
+      "team_domain": "sandra",
+      "public_channel_count": 1,
+      "private_channel_count": 1,
+      "im_channel_count": 1,
+      "mpim_channel_count": 1,
+      "connected_workspaces": {
+        "workspace_id": "Jesse Inc",
+        "workspace_name": "E123ABC456"
+      },
+      "slack_connect_prefs": {},
+      "connection_status": "CONNECTED",
+      "last_active_timestamp": 1718656058,
+      "is_sponsored": false,
+      "canvas": {
+        "total_count": 1,
+        "ownership_details": [
+          { "team_id": "T123ABC456" },
+          { "count": 1 }
+        ]
+      },
+      "lists": {
+        "total_count": 1,
+        "ownership_details": [
+          { "team_id": "T123ABC456" },
+          { "count": 1 }
+        ]
+      }
+    }
+  ],
+  "total_count": 1,
+  "response_metadata": {
+    "next_cursor": "T123ABC999"
+  }
+}

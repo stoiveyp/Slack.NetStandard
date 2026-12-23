@@ -31,6 +31,12 @@ namespace Slack.NetStandard.Messages.Elements
         [JsonProperty("focus_on_load", NullValueHandling = NullValueHandling.Ignore)]
         public bool? FocusOnLoad { get; set; }
 
+        [JsonProperty("min_lines", NullValueHandling = NullValueHandling.Ignore)]
+        public int? MinLines { get; set; }
+
+        [JsonProperty("max_lines", NullValueHandling = NullValueHandling.Ignore)]
+        public int? MaxLines { get; set; }
+
         [JsonProperty("placeholder", NullValueHandling = NullValueHandling.Ignore)]
         public PlainText Placeholder { get; set; }
     }

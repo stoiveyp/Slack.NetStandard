@@ -18,6 +18,9 @@ namespace Slack.NetStandard.WebApi
 
         Task<UserResponse> LookupByEmail(string email);
 
+        /// <summary>Checks whether an email address belongs to a user who can be reached through Slack Connect (users.discoverableContacts.lookup).</summary>
+        Task<DiscoverableContactResponse> LookupDiscoverableContact(string email);
+
         Task<WebApiResponse> SetPresence(string presence);
 
         Task<WebApiResponse> SetPhoto(MultipartFile image, int? squareSize = null);
